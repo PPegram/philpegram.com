@@ -23,6 +23,10 @@ Views on this site are Phil's own, not his employer's. The research briefs summa
 - [The KPI Tree Workshop](https://philpegram.com/kpi-tree): free, private KPI tree builder that runs in the browser and stores nothing on a server. Guided in three steps: shape the tree from a template or your own outcome (each box gets a name, an owner and the decision it informs), challenge it (15 checks, a what-if that ranks levers by sensitivity, guardrails for metrics that can mislead such as ROAS and retention rate, and a six-question Monday test), then share it as a branded picture, a link, a one-page problem, evidence, implication, decision, action brief, CSV or Markdown. Practical guidance, not peer-reviewed research.
 - [Reasoning and decision-style diagnostic](https://philpegram.com/decision-profile): free twelve-question practice diagnostic (nine scored reasoning items and three commercial scenarios) that profiles decision style on evidence-versus-velocity and governance-versus-autonomy axes. Not a validated or normed psychometric instrument.
 
+## Book
+
+- [DeKant: Why We Surrender Our Work, and How to Stay Indispensable](https://philpegram.com/#book): book by Phil Pegram. Print edition ISBN-13 979-8146090528, available on [Amazon UK](https://www.amazon.co.uk/dp/B0HT6PH6LN). Kindle edition ASIN B0GX34NR2D, available on [Amazon UK](https://www.amazon.co.uk/dp/B0GX34NR2D).
+
 ## Press and recognition
 
 - [CDO Magazine: TalkTalk appoints Phil Pegram as Head of Insights, Analytics and Market Research](https://www.cdomagazine.tech/leadership-moves/talktalk-appoints-phil-pegram-as-head-of-insights-analytics-and-market-research): 11 June 2026.

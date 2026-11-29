@@ -8,7 +8,10 @@
 .book-by{margin-top:14px;font-size:var(--sm)}
 .book-band .button{background:var(--navy);color:var(--cream)}
 .book-band .button:hover{background:var(--navy);color:var(--cream)}
-.book-band .book-soon{cursor:default}
-.book-band .book-soon:hover{transform:none}
 .book-band :focus-visible{outline-color:var(--navy)}
 @media(max-width:760px){.book-band .book-feature{grid-template-columns:1fr;gap:40px;padding-block:65px}.book-cover{max-width:240px}.book-band h2{font-size:clamp(3.4rem,18vw,5rem)}}
+.book-sticker{position:absolute;right:-65px;top:455px;z-index:3;background:var(--cream);color:var(--navy);border-radius:9px;padding:18px 20px;transform:rotate(8deg);text-decoration:none;font-size:.85rem;font-weight:500;line-height:1.4;box-shadow:0 20px 40px #10142a55;transition:transform .25s ease}
+.book-sticker span{display:block;color:#904861;font-size:.74rem;margin-bottom:8px}
+.book-sticker:hover{transform:rotate(4deg);color:var(--navy)}
+@media(max-width:1000px){.book-sticker{right:0;max-width:175px}}
+@media(max-width:760px){.book-sticker{top:250px;right:0;max-width:122px;padding:10px 12px;font-size:.71rem;transform:rotate(9deg)}.book-sticker span{font-size:.65rem;margin-bottom:4px}}
