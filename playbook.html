@@ -1,117 +1,1393 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Data Playbook: free data visualisation guide | Phil Pegram</title><meta name="description" content="A free data visualisation guide by Phil Pegram: 19 short lessons on analysing data, choosing honest charts and presenting evidence so people decide."><link rel="canonical" href="https://philpegram.com/playbook"><meta property="og:type" content="website"><meta property="og:title" content="The Data Playbook: charts that end in a decision | Phil Pegram"><meta property="og:description" content="19 free lessons with working examples: pick the right chart, test your colours for colour-blind readers and land the findings with the people who decide."><meta property="og:url" content="https://philpegram.com/playbook"><meta property="og:image" content="https://philpegram.com/playbook-og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Data Playbook by Phil Pegram: charts that end in a decision, not a shrug."><meta property="og:site_name" content="Phil Pegram"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://philpegram.com/playbook-og.png"><meta name="theme-color" content="#1c2240"><link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://api.fontshare.com" crossorigin><link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="playbook.css"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://philpegram.com/#phil-pegram","name":"Phil Pegram","url":"https://philpegram.com/about"},{"@type":"WebSite","@id":"https://philpegram.com/#website","url":"https://philpegram.com/","name":"Phil Pegram","publisher":{"@id":"https://philpegram.com/#phil-pegram"}},{"@type":"LearningResource","@id":"https://philpegram.com/playbook#playbook","url":"https://philpegram.com/playbook","name":"The Data Playbook","headline":"The Data Playbook: a free data visualisation guide","description":"A free data visualisation guide by Phil Pegram: 19 short lessons on analysing data, choosing honest charts and presenting evidence so people decide.","image":"https://philpegram.com/playbook-og.png","inLanguage":"en-GB","isAccessibleForFree":true,"learningResourceType":"Guide","educationalLevel":"Beginner to intermediate","audience":{"@type":"Audience","audienceType":"Analysts, managers and anyone who makes or reads charts at work"},"teaches":["Data analysis","Data visualisation","Choosing the right chart","Colour-blind-safe chart design","Presenting evidence to decision-makers"],"datePublished":"2026-11-14","dateModified":"2026-11-28","author":{"@id":"https://philpegram.com/#phil-pegram"},"publisher":{"@id":"https://philpegram.com/#phil-pegram"},"hasPart":[{"@type":"LearningResource","position":1,"name":"1.1 Start with the decision, not the dataset","url":"https://philpegram.com/playbook#decision-first"},{"@type":"LearningResource","position":2,"name":"1.2 Break the problem into a driver tree","url":"https://philpegram.com/playbook#kpi-tree"},{"@type":"LearningResource","position":3,"name":"1.3 Check the data before you trust it","url":"https://philpegram.com/playbook#trust-data"},{"@type":"LearningResource","position":4,"name":"1.4 Separate signal from noise","url":"https://philpegram.com/playbook#signal-noise"},{"@type":"LearningResource","position":5,"name":"1.5 Correlation, cause and what you can claim","url":"https://philpegram.com/playbook#cause"},{"@type":"LearningResource","position":6,"name":"1.6 Say how sure you are","url":"https://philpegram.com/playbook#uncertainty"},{"@type":"LearningResource","position":7,"name":"2.1 Pick the right chart","url":"https://philpegram.com/playbook#pick-chart"},{"@type":"LearningResource","position":8,"name":"2.2 Credibility killers","url":"https://philpegram.com/playbook#credibility"},{"@type":"LearningResource","position":9,"name":"2.3 Guide the eye","url":"https://philpegram.com/playbook#make-it-pop"},{"@type":"LearningResource","position":10,"name":"2.4 Give it context","url":"https://philpegram.com/playbook#context"},{"@type":"LearningResource","position":11,"name":"2.5 A case for tables","url":"https://philpegram.com/playbook#tables"},{"@type":"LearningResource","position":12,"name":"2.6 Small multiples","url":"https://philpegram.com/playbook#small-multiples"},{"@type":"LearningResource","position":13,"name":"2.7 Colour that survives real eyes","url":"https://philpegram.com/playbook#colour"},{"@type":"LearningResource","position":14,"name":"3.1 Write titles that say so what","url":"https://philpegram.com/playbook#so-what-titles"},{"@type":"LearningResource","position":15,"name":"3.2 Problem, evidence, implication, decision, action","url":"https://philpegram.com/playbook#structure"},{"@type":"LearningResource","position":16,"name":"3.3 Presenting under pressure","url":"https://philpegram.com/playbook#pressure"},{"@type":"LearningResource","position":17,"name":"3.4 Handling the sceptic","url":"https://philpegram.com/playbook#sceptic"},{"@type":"LearningResource","position":18,"name":"3.5 When you have lost the room","url":"https://philpegram.com/playbook#lost-room"},{"@type":"LearningResource","position":19,"name":"4.1 Pre-flight checklist","url":"https://philpegram.com/playbook#preflight"}]},{"@type":"FAQPage","@id":"https://philpegram.com/playbook#faq","mainEntity":[{"@type":"Question","name":"What is data visualisation?","acceptedAnswer":{"@type":"Answer","text":"Data visualisation is showing data as charts, maps or tables so people can see a pattern and act on it. A good one answers a specific question, uses the simplest chart that fits and highlights the one thing that matters."}},{"@type":"Question","name":"Which chart should I use to compare categories?","acceptedAnswer":{"@type":"Answer","text":"Use a bar chart sorted by value. Switch to horizontal bars when labels are long, start the axis at zero, and colour one bar if the story is about one bar."}},{"@type":"Question","name":"Which chart is best for change over time?","acceptedAnswer":{"@type":"Answer","text":"A line chart, when the order of time matters and you have more than a handful of points. Label the line directly. With five points or fewer, columns are fine."}},{"@type":"Question","name":"Should a bar chart always start at zero?","acceptedAnswer":{"@type":"Answer","text":"Yes. A bar's length is the value, so cutting the axis makes small differences look large. Line charts can start elsewhere if you label the axis clearly."}},{"@type":"Question","name":"Which colours are safe for colour-blind readers?","acceptedAnswer":{"@type":"Answer","text":"Never rely on red against green alone. The Okabe-Ito set (orange #E69F00, sky blue #56B4E9, green #009E73, yellow #F0E442, blue #0072B2, vermilion #D55E00, purple #CC79A7) stays distinguishable for the common types of colour blindness. Check your chart in greyscale too."}},{"@type":"Question","name":"Is the Data Playbook free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, no email gate. Use and share it with credit."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://philpegram.com/"},{"@type":"ListItem","position":2,"name":"Data Playbook","item":"https://philpegram.com/playbook"}]}]}</script><script src="site.js" defer></script><script src="playbook.js" defer></script></head><body class="page-playbook"><svg class="pb-svgdefs" aria-hidden="true" focusable="false"><defs><filter id="f-deut"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter><filter id="f-prot"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0  0.558 0.442 0 0 0  0 0.242 0.758 0 0  0 0 0 1 0"/></filter><filter id="f-grey"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/></filter></defs></svg><a href="#main" class="skip">Skip to content</a><header class="site-header"><div class="wrap header-inner"><a href="/" class="brand" aria-label="Phil Pegram home"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M8 31V9h11a7 7 0 0 1 0 14H8M22 31V18h7a5 5 0 0 1 0 10h-7" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg><span>Phil Pegram</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu <span aria-hidden="true">+</span></button><nav id="main-nav" aria-label="Main navigation"><a href="/work">My work</a><a href="/about">About</a><a href="/speaking">Speaking</a><a href="/writing">Research</a><a href="/playbook" aria-current="page">Playbook</a><a class="nav-contact" href="/contact">Get in touch ↗</a></nav></div></header><main id="main"><section class="wrap page-intro pb-intro"><p class="eyebrow">Playbook</p><h1>The Data Playbook: a free data visualisation guide.<br><span class='pink'>Analyse it. Chart it. Land it.</span></h1><p class="lead">Data visualisation is turning numbers into pictures people read correctly. That's the easy half. This playbook covers the rest: asking the right question first, then landing the answer with the people who have to decide. 19 short lessons, each with a working example. No sign-up.</p><p class="pb-meta">By <a href="/about">Phil Pegram</a>, Head of Insights, Analytics and Market Research at TalkTalk · Updated <time datetime="2026-11-28">28 November 2026</time></p><div class="pb-quick"><a href="#pick-chart">Pick a chart</a><a href="#colour">Test your colours</a><a href="#preflight">Run the checklist</a></div></section>
-<div class="pb-wrap">
-<div class="pb-tools"><button type="button" data-expand>Open all</button><span aria-hidden="true">·</span><button type="button" data-collapse>Close all</button></div>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Playbook: free data visualisation guide | Phil Pegram</title>
+  <meta name="description" content="Free UK data visualisation &amp; analytics guide by Phil Pegram: interactive chart chooser, colour-blind palette tester, XmR signal lab &amp; 12-point checklist.">
+  <link rel="canonical" href="https://philpegram.com/playbook">
 
-<details class="pb-group start" open><summary><span class="pb-tab">00</span><span><h2 class="pb-h">Start here</h2><span class="pb-sub">Two minutes, then pick a folder.</span></span></summary><div class="pb-list">
-<details class="pb-item" id="how-to-use" open><summary><span class="pb-n">0.1</span><h3 class="pb-h">How this playbook works</h3></summary><div class="pb-body">
-<p class="pb-short">Analysis first, then the chart, then the room. That is the order most data work fails in.</p>
-<p>Someone asks a vague question, the analysis answers a different one, and the slide ends up decorating a decision that was already made. Each folder fixes one stage.</p>
-<div class="pb-cards"><a class="pb-card" href="#analysis"><b>01 Analyse it properly</b>Get to an answer you can defend.</a><a class="pb-card" href="#visualise"><b>02 Draw it honestly</b>Make people read what you meant.</a><a class="pb-card" href="#present"><b>03 Land it with people</b>Titles, structure and pushback.</a><a class="pb-card" href="#toolkit"><b>04 Toolkit</b>A checklist and palettes to use today.</a></div>
-<p class="lens"><b>My test for everything here:</b> would this change what someone decides? If not, it's decoration.</p></div></details>
-<details class="pb-item" id="who-for"><summary><span class="pb-n">0.2</span><h3 class="pb-h">Who it is for</h3></summary><div class="pb-body">
-<p class="pb-short">Anyone who makes or reads charts at work. No coding needed.</p>
-<p>You do need to be willing to be wrong in public, which is the real skill.</p>
-<p class="fine">This is my practical view, drawn from working in insight and analytics. It is not peer-reviewed research and it does not speak for my employer.</p></div></details>
-</div></details>
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Data Playbook: free data visualisation guide | Phil Pegram">
+  <meta property="og:description" content="Analyse it. Chart it. Land it. 18 short lessons, interactive chart labs, UK PHIA uncertainty yardstick, colour-blind tester and a 12-point pre-flight checklist. No sign-up.">
+  <meta property="og:url" content="https://philpegram.com/playbook">
+  <meta property="og:image" content="https://philpegram.com/playbook-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Data Playbook by Phil Pegram: Analyse it. Chart it. Land it.">
+  <meta property="og:site_name" content="Phil Pegram">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://philpegram.com/playbook-og.png">
+  <meta name="theme-color" content="#1c2240">
 
-<details class="pb-group" id="analysis"><summary><span class="pb-tab">01</span><span><h2 class="pb-h">Analyse it properly</h2><span class="pb-sub">Before anyone sees a chart</span></span></summary><div class="pb-list">
-<details class="pb-item" id="decision-first"><summary><span class="pb-n">1.1</span><h3 class="pb-h">Start with the decision, not the dataset</h3></summary><div class="pb-body">
-<p class="pb-short">No decision, no analysis. Write the sentence before you open the data.</p>
-<div class="pb-demo"><div class="pb-fields"><div><label for="sb1">We need to decide whether to...</label><input id="sb1" type="text" placeholder="e.g. change our onboarding emails"></div><div><label for="sb2">By when?</label><input id="sb2" type="text" placeholder="e.g. the end of March"></div><div><label for="sb3">The analysis will change the answer if...</label><input id="sb3" type="text" placeholder="e.g. most early churn happens before the first bill"></div></div><p class="pb-sentence" id="sb-out" aria-live="polite"></p></div>
-<div class="pb-cards"><div class="pb-card"><b>A decision</b>Name it, and name the decision-maker.</div><div class="pb-card"><b>A date</b>Specific, measurable and time-bound.</div><div class="pb-card"><b>The right size</b>Narrow enough to answer, not a fragment of something bigger.</div></div>
-<p class="lens"><b>If you cannot finish the sentence:</b> nobody has agreed who decides. That is why everyone keeps asking for "a bit more analysis".</p></div></details>
-<details class="pb-item" id="kpi-tree"><summary><span class="pb-n">1.2</span><h3 class="pb-h">Break the problem into a driver tree</h3></summary><div class="pb-body">
-<p class="pb-short">Split the outcome into parts that do not overlap, until each part can be measured.</p>
-<div class="pb-demo"><ul class="pb-tree"><li><button type="button" class="node" aria-expanded="true">Revenue</button><ul><li><button type="button" class="node" aria-expanded="false">Customers</button><ul hidden><li><button type="button" class="node" aria-expanded="false">New customers</button><ul hidden><li><span class="node leaf">Paid ads</span></li><li><span class="node leaf">Organic content</span></li><li><span class="node leaf">Referrals</span></li></ul></li><li><span class="node leaf">Retained customers</span></li></ul></li><li><button type="button" class="node" aria-expanded="false">Average spend</button><ul hidden><li><span class="node leaf">Price</span></li><li><span class="node leaf">Items per order</span></li></ul></li></ul></li></ul><p class="pb-cap">Tap a box to split it further. Two to four levels is usually enough.</p></div>
-<p>Write a hypothesis against each branch and test it. Keep the ones that survive in the story. Your audience does not need a tour of every dead end.</p>
-<p class="lens"><b>Watch for overlap:</b> if the same customer sits in two boxes, your arithmetic will flatter you.</p><p>Want to build one properly? The <a href="/kpi-tree">KPI Tree Workshop</a> starts with the decision, then asks who owns each box and what it would change.</p></div></details>
-<details class="pb-item" id="trust-data"><summary><span class="pb-n">1.3</span><h3 class="pb-h">Check the data before you trust it</h3></summary><div class="pb-body">
-<p class="pb-short">Five minutes of reconciliation beats finding out in the meeting.</p>
-<div class="pb-cards"><div class="pb-card"><b>Count it</b>Do the totals match the source system or the finance number?</div><div class="pb-card"><b>Check the edges</b>Minimums, maximums, blanks, zeros and dates in the future.</div><div class="pb-card"><b>Check the definition</b>"Active customer" means something different in every team.</div><div class="pb-card"><b>Check the history</b>Did a definition or system change during the period?</div><div class="pb-card"><b>Ask who made it</b>Data is collected by people with incentives.</div></div></div></details>
-<details class="pb-item" id="signal-noise"><summary><span class="pb-n">1.4</span><h3 class="pb-h">Separate signal from noise</h3></summary><div class="pb-body">
-<p class="pb-short">Know how much a metric normally moves before you explain a move.</p>
-<div class="pb-demo"><div class="pb-row"><button type="button" class="pb-btn" id="pb-roll">Roll new data</button><button type="button" class="pb-btn" id="pb-shift">Add a real shift</button></div><div class="pb-viz pb-chart"><svg id="pb-noise" viewBox="0 0 360 160" role="img" aria-label="Eleven monthly percentage changes with the usual range shaded"></svg></div><p class="pb-cap" id="pb-noise-cap" aria-live="polite"></p></div>
-<ul><li>Compare like with like: same season, same length, same population.</li><li>A 20% rise from five customers is five customers.</li><li>Look at forty cuts of the data and one will look interesting by chance. Say how many you looked at.</li></ul></div></details>
-<details class="pb-item" id="cause"><summary><span class="pb-n">1.5</span><h3 class="pb-h">Correlation, cause and what you can claim</h3></summary><div class="pb-body">
-<p class="pb-short">Match your claim to your evidence. These are three different sentences.</p>
-<div class="pb-demo"><div class="pb-steps" id="pb-claims"><button type="button"><small>Step 1</small>Move together</button><button type="button"><small>Step 2</small>Probably drives</button><button type="button"><small>Step 3</small>Caused</button></div><div class="pb-panel" id="pb-claim-panel" aria-live="polite"></div></div>
-<p class="lens"><b>Habit to build:</b> before presenting, write down the two best alternative explanations and say what you did about them.</p></div></details>
-<details class="pb-item" id="uncertainty"><summary><span class="pb-n">1.6</span><h3 class="pb-h">Say how sure you are</h3></summary><div class="pb-body">
-<p class="pb-short">Give a range, say how confident you are, and name what would change your mind.</p>
-<div class="pb-ba"><div><small>Weak</small>Churn will fall 4.2% next quarter.</div><div class="good"><small>Better</small>We expect churn to fall by 2 to 5 points. We are fairly confident in the direction and less sure of the size, which depends on how many customers take the offer.</div></div>
-<div class="pb-viz"><svg viewBox="0 0 300 70" role="img" aria-label="A range from 2 to 5 points on a scale from 0 to 6"><line x1="20" y1="34" x2="280" y2="34" stroke="#444961" stroke-width="2"/><rect x="106.7" y="26" width="130" height="16" rx="8" fill="#f49ab8"/><circle cx="150" cy="34" r="7" fill="#f7f4ec"/><g fill="#bbc0d0" font-size="10" text-anchor="middle"><text x="20" y="62">0</text><text x="106.7" y="62">2</text><text x="193.3" y="62">4</text><text x="280" y="62">6</text><text x="150" y="16">best guess</text></g></svg></div></div></details>
-</div></details>
+  <link rel="icon" href="favicon.svg">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="playbook.css">
 
-<details class="pb-group" id="visualise"><summary><span class="pb-tab">02</span><span><h2 class="pb-h">Draw it honestly</h2><span class="pb-sub">Charts people read correctly</span></span></summary><div class="pb-list">
-<details class="pb-item" id="pick-chart"><summary><span class="pb-n">2.1</span><h3 class="pb-h">Pick the right chart</h3></summary><div class="pb-body">
-<p class="pb-short">Choose the chart from the question, not from what the software offers.</p>
-<div class="pb-demo pb-picker"><label for="pb-pick">What are you trying to show?</label><select id="pb-pick"><option value="compare">Compare categories</option><option value="time">Change over time</option><option value="part">Parts of a whole</option><option value="relate">Relationship between two measures</option><option value="dist">Spread or distribution</option><option value="change">How we got from A to B</option><option value="many">Many segments, same measure</option><option value="exact">Exact values people need to look up</option></select><div class="pb-viz" id="pb-viz"></div><div class="pb-answer" id="pb-out" aria-live="polite"></div></div></div></details>
-<details class="pb-item" id="credibility"><summary><span class="pb-n">2.2</span><h3 class="pb-h">Credibility killers</h3></summary><div class="pb-body">
-<p class="pb-short">One bad chart makes people doubt the other twenty.</p>
-<div class="pb-demo"><div class="pb-seg" id="pb-axseg" role="group" aria-label="Where the axis starts"><button type="button" class="on" data-axis="0" aria-pressed="true">Axis from zero</button><button type="button" data-axis="90" aria-pressed="false">Axis from 90</button></div><div class="pb-bars2" id="pb-axis"><div><i></i><span>Us: 96</span></div><div><i></i><span>Rival: 100</span></div></div><p class="pb-cap" id="pb-axis-cap" aria-live="polite"></p></div>
-<div class="pb-cards"><div class="pb-card"><b>3D effects</b>They distort the thing you are measuring.</div><div class="pb-card"><b>Dual axes</b>You can make any two lines look related.</div><div class="pb-card"><b>Eight-slice pies</b>Nobody can rank them.</div><div class="pb-card"><b>Cherry-picked dates</b>Start where it suits you and someone will notice.</div><div class="pb-card"><b>Missing units</b>Pounds, thousands, percent or percentage points?</div></div></div></details>
-<details class="pb-item" id="make-it-pop"><summary><span class="pb-n">2.3</span><h3 class="pb-h">Guide the eye</h3></summary><div class="pb-body">
-<p class="pb-short">Start grey. Add one loud colour for the thing that matters.</p>
-<div class="pb-demo"><div class="pb-seg" id="pb-eyeseg" role="group" aria-label="Colour approach"><button type="button" data-mode="loud" aria-pressed="false">Everything loud</button><button type="button" class="on" data-mode="quiet" aria-pressed="true">One highlight</button></div><div class="pb-bars2" id="pb-eye"></div><p class="pb-cap" id="pb-eye-cap" aria-live="polite"></p></div>
-<ul><li>Delete gridlines, borders and legends you do not need.</li><li>Label bars and lines directly, so the eye does not ping-pong to a legend.</li><li>Use size, bold and position sparingly. Each one is a vote for attention.</li></ul>
-<p class="lens"><b>Squint test:</b> blur your eyes. If the one thing that matters is not the first thing you see, redraw it.</p></div></details>
-<details class="pb-item" id="context"><summary><span class="pb-n">2.4</span><h3 class="pb-h">Give it context</h3></summary><div class="pb-body">
-<p class="pb-short">A number alone means nothing. Add one reference.</p>
-<div class="pb-demo"><div class="pb-ctx" role="img" aria-label="62 per cent satisfaction against 58 last year and a target of 70"><i style="width:62%"></i><b style="left:62%">62%</b><em style="left:58%"><span style="top:30px">Last year 58%</span></em><em style="left:70%"><span style="top:30px;transform:translateX(-20%)">Target 70%</span></em></div><p class="pb-cap">62% satisfaction could be good, bad or catastrophic. Against last year and the target, it is a modest gain that still misses the goal.</p></div>
-<p>Annotate the chart itself. A short note at the point where something changed ("price rise", "new billing system") does more than a paragraph beneath it.</p></div></details>
-<details class="pb-item" id="tables"><summary><span class="pb-n">2.5</span><h3 class="pb-h">A case for tables</h3></summary><div class="pb-body">
-<p class="pb-short">Charts show patterns. Tables let people find their own number.</p>
-<table class="pb-tbl"><thead><tr><th>Region</th><th>Sales (£k)</th><th>Change</th></tr></thead><tbody><tr><td>North</td><td>1,240</td><td>+4.1%</td></tr><tr class="hl"><td>Midlands</td><td>980</td><td>-2.6%</td></tr><tr><td>South</td><td>1,615</td><td>+7.3%</td></tr></tbody></table>
-<ul><li>Right-align numbers and use the same decimal places.</li><li>Keep rules light, or use none and rely on spacing.</li><li>Highlight the row that matters. Do not colour everything.</li></ul></div></details>
-<details class="pb-item" id="small-multiples"><summary><span class="pb-n">2.6</span><h3 class="pb-h">Small multiples</h3></summary><div class="pb-body">
-<p class="pb-short">More than four or five lines? Split them into a grid.</p>
-<div class="pb-demo"><div class="pb-seg" id="pb-smseg" role="group" aria-label="Chart layout"><button type="button" class="on" data-sm="one" aria-pressed="true">One messy chart</button><button type="button" data-sm="many" aria-pressed="false">Small multiples</button></div><div id="pb-sm"></div></div>
-<p>Use the same scale on every panel, order panels by size or pattern rather than alphabet, and give the panel you are discussing the highlight colour.</p></div></details>
-<details class="pb-item" id="colour"><summary><span class="pb-n">2.7</span><h3 class="pb-h">Colour that survives real eyes</h3></summary><div class="pb-body">
-<p class="pb-short">Never rely on red against green alone. Some of your audience will not be able to tell them apart. About <a href="https://www.colourblindawareness.org/colour-blindness/" rel="noopener">1 in 12 men and 1 in 200 women are colour blind</a>, so in a room of 30 you should expect at least one.</p>
-<div class="pb-demo"><div class="pb-seg" id="pb-simseg" role="group" aria-label="Vision type"><button type="button" class="on" data-sim="normal" aria-pressed="true">Typical vision</button><button type="button" data-sim="deut" aria-pressed="false">Red-green (green weak)</button><button type="button" data-sim="prot" aria-pressed="false">Red-green (red weak)</button><button type="button" data-sim="grey" aria-pressed="false">Greyscale</button></div><div id="pb-sim" style="margin-top:20px"><h4>Red and green</h4><div class="pb-pair"><div style="background:#d62728">Bad</div><div style="background:#2ca02c">Good</div></div><h4 style="margin-top:18px">A safer pair</h4><div class="pb-pair"><div style="background:#E69F00">Bad</div><div style="background:#0072B2;color:#fff">Good</div></div></div></div>
-<h4>Colour-blind-safe set (Okabe-Ito, from Okabe and Ito's <a href="https://jfly.uni-koeln.de/color/" rel="noopener">Color Universal Design</a>). Tap to copy.</h4>
-<div class="pb-swatches"><button class="pb-swatch" data-hex="#E69F00"><i style="background:#E69F00"></i><span>Orange #E69F00</span></button><button class="pb-swatch" data-hex="#56B4E9"><i style="background:#56B4E9"></i><span>Sky #56B4E9</span></button><button class="pb-swatch" data-hex="#009E73"><i style="background:#009E73"></i><span>Green #009E73</span></button><button class="pb-swatch" data-hex="#F0E442"><i style="background:#F0E442"></i><span>Yellow #F0E442</span></button><button class="pb-swatch" data-hex="#0072B2"><i style="background:#0072B2"></i><span>Blue #0072B2</span></button><button class="pb-swatch" data-hex="#D55E00"><i style="background:#D55E00"></i><span>Vermilion #D55E00</span></button><button class="pb-swatch" data-hex="#CC79A7"><i style="background:#CC79A7"></i><span>Purple #CC79A7</span></button></div>
-<h4>A navy, pink and cream palette you can borrow</h4>
-<div class="pb-swatches"><button class="pb-swatch" data-hex="#1c2240"><i style="background:#1c2240"></i><span>Navy #1c2240</span></button><button class="pb-swatch" data-hex="#f49ab8"><i style="background:#f49ab8"></i><span>Pink #f49ab8</span></button><button class="pb-swatch" data-hex="#f7f4ec"><i style="background:#f7f4ec"></i><span>Cream #f7f4ec</span></button><button class="pb-swatch" data-hex="#bbc0d0"><i style="background:#bbc0d0"></i><span>Grey #bbc0d0</span></button></div></div></details>
-</div></details>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://philpegram.com/#phil-pegram",
+        "name": "Phil Pegram",
+        "url": "https://philpegram.com/about",
+        "jobTitle": "Head of Insights, Analytics and Market Research",
+        "sameAs": [
+          "https://www.linkedin.com/in/philpegram"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://philpegram.com/#website",
+        "url": "https://philpegram.com/",
+        "name": "Phil Pegram",
+        "publisher": {
+          "@id": "https://philpegram.com/#phil-pegram"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://philpegram.com/playbook#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://philpegram.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Data Playbook",
+            "item": "https://philpegram.com/playbook"
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://philpegram.com/playbook",
+        "url": "https://philpegram.com/playbook",
+        "name": "Data Playbook: free data visualisation guide | Phil Pegram",
+        "isPartOf": {
+          "@id": "https://philpegram.com/#website"
+        },
+        "breadcrumb": {
+          "@id": "https://philpegram.com/playbook#breadcrumb"
+        },
+        "mainEntity": {
+          "@id": "https://philpegram.com/playbook#guide"
+        }
+      },
+      {
+        "@type": ["Article", "TechArticle"],
+        "@id": "https://philpegram.com/playbook#guide",
+        "headline": "The Data Playbook: a free data visualisation guide",
+        "description": "Free UK data visualisation and analytics guide covering decision-first framing, Wheeler XmR signal-versus-noise charts, accessible palettes, executive structure and a 12-point pre-flight checklist.",
+        "author": {
+          "@id": "https://philpegram.com/#phil-pegram"
+        },
+        "publisher": {
+          "@id": "https://philpegram.com/#phil-pegram"
+        },
+        "datePublished": "2026-01-15T09:00:00+00:00",
+        "dateModified": "2026-12-05T09:00:00+00:00",
+        "inLanguage": "en-GB",
+        "isAccessibleForFree": true,
+        "proficiencyLevel": "Beginner to Practitioner",
+        "image": "https://philpegram.com/playbook-og.png",
+        "mainEntityOfPage": {
+          "@id": "https://philpegram.com/playbook"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://philpegram.com/playbook#toolkit",
+        "name": "Data Playbook Interactive Toolkit (Decision Builder, Chart Picker, CVD Colour Checker & Pre-Flight Checklist)",
+        "url": "https://philpegram.com/playbook",
+        "description": "Zero-backend client-side practitioner tools for decision framing, Wheeler XmR signal-versus-noise testing, UK PHIA probability statements, chart selection, colour-vision deficiency simulation and pre-flight sign-off.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any (web browser)",
+        "isAccessibleForFree": true,
+        "inLanguage": "en-GB",
+        "creator": {
+          "@id": "https://philpegram.com/#phil-pegram"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "GBP"
+        },
+        "image": "https://philpegram.com/playbook-og.png"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://philpegram.com/playbook#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is data visualisation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Data visualisation is showing data as charts, maps or tables so people can see a pattern and act on it. A good one answers a specific question, uses the simplest chart that fits and highlights the one thing that matters."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which chart should I use to compare categories?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use a bar chart sorted by value. Switch to horizontal bars when labels are long, start the axis at zero, and colour one bar if the story is about one bar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which chart is best for change over time?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A line chart, when the order of time matters and you have more than a handful of points. Label the line directly. With five points or fewer, columns are fine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should a bar chart always start at zero?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A bar's length is the value, so cutting the axis makes small differences look large. Line charts can start elsewhere if you label the axis clearly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which colours are safe for colour-blind readers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never rely on red against green alone. The Okabe-Ito set (orange #E69F00, sky blue #56B4E9, green #009E73, yellow #F0E442, blue #0072B2, vermilion #D55E00, purple #CC79A7) stays distinguishable for the common types of colour blindness, and the UK Government Analysis Function categorical palette adds WCAG 1.4.11 contrast on white backgrounds. Check your chart in greyscale too."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you tell signal from noise in a KPI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Plot at least 20 periods in time order and calculate Wheeler Process Behaviour Chart (XmR) limits using the mean plus or minus 2.66 times the average consecutive moving range. Treat moves inside those limits as routine noise, and investigate points outside the limits or runs of eight consecutive periods on one side of the mean."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should you communicate uncertainty in a business chart?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Give a numeric range rather than a false point estimate, separate probability from evidence confidence using a shared scale such as the UK PHIA Probability Yardstick, and state what evidence would change your mind. Empirical research shows transparent numeric uncertainty preserves credibility far better than vague verbal hedging."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the Data Playbook free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. No sign-up, no email gate, and nothing is sent to a server. Use and share it with credit. Practical guidance, not peer-reviewed research."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
-<details class="pb-group" id="present"><summary><span class="pb-tab">03</span><span><h2 class="pb-h">Land it with people</h2><span class="pb-sub">Where most analysis dies</span></span></summary><div class="pb-list">
-<details class="pb-item" id="so-what-titles"><summary><span class="pb-n">3.1</span><h3 class="pb-h">Write titles that say so what</h3></summary><div class="pb-body">
-<p class="pb-short">A topic title says where to look. An insight title says what to think.</p>
-<div><div class="pb-flip"><p class="from">Customer churn by tenure</p><p class="to" hidden>Half of our churn happens in the first 90 days, so onboarding is the lever.</p><button type="button" class="pb-btn pb-flipbtn">Make it say so what</button></div><div class="pb-flip"><p class="from">Revenue by channel</p><p class="to" hidden>Paid search drove the growth, but each new customer now costs more.</p><button type="button" class="pb-btn pb-flipbtn">Make it say so what</button></div><div class="pb-flip"><p class="from">Satisfaction trend</p><p class="to" hidden>Satisfaction held steady, but only because our unhappiest customers left.</p><button type="button" class="pb-btn pb-flipbtn">Make it say so what</button></div></div>
-<p>Read only your slide titles, in order. They should tell the whole story on their own.</p></div></details>
-<details class="pb-item" id="structure"><summary><span class="pb-n">3.2</span><h3 class="pb-h">Problem, evidence, implication, decision, action</h3></summary><div class="pb-body">
-<p class="pb-short">Lead with the answer, then give the reasoning.</p>
-<div class="pb-demo"><div class="pb-steps" id="pb-flow"><button type="button"><small>1</small>Problem</button><button type="button"><small>2</small>Evidence</button><button type="button"><small>3</small>Implication</button><button type="button"><small>4</small>Decision</button><button type="button"><small>5</small>Action</button></div><div class="pb-panel" id="pb-flow-panel" aria-live="polite"></div></div>
-<p>Senior people can always ask for more detail. They cannot get back the five minutes you spent building to a reveal.</p></div></details>
-<details class="pb-item" id="pressure"><summary><span class="pb-n">3.3</span><h3 class="pb-h">Presenting under pressure</h3></summary><div class="pb-body">
-<p class="pb-short">Know your one sentence.</p>
-<div class="pb-cards"><div class="pb-card"><b>Cut to 30 seconds</b>What would you say? Say that first.</div><div class="pb-card"><b>Backup in the appendix</b>Not in your head.</div><div class="pb-card"><b>Pause after the key number</b>Silence reads as confidence.</div><div class="pb-card"><b>"I will find out by Thursday"</b>A perfectly good answer. Then do it.</div></div></div></details>
-<details class="pb-item" id="sceptic"><summary><span class="pb-n">3.4</span><h3 class="pb-h">Handling the sceptic</h3></summary><div class="pb-body">
-<p class="pb-short">Challenge is a gift, even when it does not feel like one.</p>
-<p>Work out who is likely to object, and why, before you walk in. Sometimes the objection is about the data. Often it is about what the finding means for their budget or their team.</p>
-<div class="pb-cards"><div class="pb-card"><b>Name the limit</b>Say it before they do.</div><div class="pb-card"><b>Ask what would change their mind</b>If the answer is "nothing", it is not a data conversation.</div><div class="pb-card"><b>Agree definitions early</b>Sources and definitions, ahead of the meeting.</div></div></div></details>
-<details class="pb-item" id="lost-room"><summary><span class="pb-n">3.5</span><h3 class="pb-h">When you have lost the room</h3></summary><div class="pb-body">
-<p class="pb-short">Stop, re-anchor, and go straight to the recommendation.</p>
-<p>You will see it: phones come out and questions drift. Cut the detail. You can always send the rest afterwards.</p>
-<div class="pb-quote"><p>"Let me step back. The decision we need today is..."</p><p style="margin-top:14px"><button type="button" class="pb-btn" data-copytext="Let me step back. The decision we need today is...">Copy this line</button></p></div></div></details>
-</div></details>
+  <script src="site.js" defer></script>
+  <script src="playbook.js" defer></script>
+</head>
+<body class="page-playbook" id="top">
+  <a href="#main" class="skip">Skip to content</a>
 
-<details class="pb-group" id="toolkit"><summary><span class="pb-tab">04</span><span><h2 class="pb-h">Toolkit</h2><span class="pb-sub">Use it today</span></span></summary><div class="pb-list">
-<details class="pb-item" id="preflight"><summary><span class="pb-n">4.1</span><h3 class="pb-h">Pre-flight checklist</h3></summary><div class="pb-body">
-<p class="pb-short">Run this before anything leaves your hands.</p>
-<div class="pb-score"><svg class="pb-ring" viewBox="0 0 88 88" aria-hidden="true"><circle class="bg" cx="44" cy="44" r="34"/><circle class="fg" id="pb-ring" cx="44" cy="44" r="34"/></svg><div><p id="pb-count" aria-live="polite"><b>0 of 12 checked</b></p><p class="fine">Your ticks are saved in this browser only.</p></div></div>
-<ul class="pb-check"><li><input type="checkbox" id="c1"><label for="c1">I can state the decision this supports in one sentence.</label></li><li><input type="checkbox" id="c2"><label for="c2">Totals reconcile to a trusted source.</label></li><li><input type="checkbox" id="c3"><label for="c3">Definitions and time periods are stated.</label></li><li><input type="checkbox" id="c4"><label for="c4">I have checked that the movement is bigger than normal noise.</label></li><li><input type="checkbox" id="c5"><label for="c5">My claim matches my evidence (association, likely driver or cause).</label></li><li><input type="checkbox" id="c6"><label for="c6">I have named the main alternative explanation.</label></li><li><input type="checkbox" id="c7"><label for="c7">Bar charts start at zero and axes are labelled with units.</label></li><li><input type="checkbox" id="c8"><label for="c8">One thing is highlighted. Everything else is quiet.</label></li><li><input type="checkbox" id="c9"><label for="c9">Every title says so what.</label></li><li><input type="checkbox" id="c10"><label for="c10">The chart works in greyscale or for a colour-blind reader.</label></li><li><input type="checkbox" id="c11"><label for="c11">I have put the recommendation and next step up front.</label></li><li><input type="checkbox" id="c12"><label for="c12">I have stated the limits of the analysis.</label></li></ul>
-<p><button type="button" class="pb-btn" id="pb-reset">Reset checklist</button></p></div></details>
-<details class="pb-item" id="further-reading"><summary><span class="pb-n">4.2</span><h3 class="pb-h">Further reading and related tools</h3></summary><div class="pb-body">
-<p class="pb-short">Where to go when you want the full rulebook, not my shortcuts.</p>
-<ul class="pb-links"><li><a href="https://royal-statistical-society.github.io/datavisguide/" rel="noopener">Royal Statistical Society: Best Practices for Data Visualisation</a>. The most thorough free guide to chart mechanics, with code.</li><li><a href="https://service-manual.ons.gov.uk/data-visualisation" rel="noopener">ONS Service Manual: data visualisation</a>. How the Office for National Statistics builds charts for the public.</li><li><a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-colours-in-charts/" rel="noopener">Government Analysis Function: colours in charts</a>. Accessible palettes and contrast rules for UK public sector analysts.</li><li><a href="https://www.colourblindawareness.org/colour-blindness/" rel="noopener">Colour Blind Awareness: about colour blindness</a>. Types, prevalence and what it looks like.</li></ul>
-<p><b>On this site:</b> build a metric tree in the <a href="/kpi-tree">KPI Tree Workshop</a>, test how you decide under uncertainty with the <a href="/decision-profile">Reasoning and Decision-Style Diagnostic</a>, or read why reporting can crowd out learning in my <a href="/evidence-capacity">evidence capacity research brief</a>.</p></div></details>
-</div></details>
+  <!-- Hidden inline SVG filter bank (Machado, Oliveira & Fernandes 2009 Table 1 in linearRGB) -->
+  <svg class="pb-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="cvd-protanopia" color-interpolation-filters="linearRGB">
+        <feColorMatrix type="matrix" values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"/>
+      </filter>
+      <filter id="cvd-protanomaly" color-interpolation-filters="linearRGB">
+        <feColorMatrix type="matrix" values="0.385450 0.769005 -0.154455 0 0  0.100526 0.829802 0.069673 0 0  -0.007442 -0.022190 1.029632 0 0  0 0 0 1 0"/>
+      </filter>
+      <filter id="cvd-deuteranopia" color-interpolation-filters="linearRGB">
+        <feColorMatrix type="matrix" values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"/>
+      </filter>
+      <filter id="cvd-deuteranomaly" color-interpolation-filters="linearRGB">
+        <feColorMatrix type="matrix" values="0.498864 0.674741 -0.173604 0 0  0.205199 0.754872 0.039929 0 0  -0.011131 0.030969 0.980162 0 0  0 0 0 1 0"/>
+      </filter>
+      <filter id="cvd-tritanopia" color-interpolation-filters="linearRGB">
+        <feColorMatrix type="matrix" values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"/>
+      </filter>
+      <filter id="cvd-greyscale" color-interpolation-filters="linearRGB">
+        <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
 
-</div>
-<section class="pb-faq wrap" id="faq" aria-labelledby="faq-h"><h2 id="faq-h">Common questions</h2><h3>What is data visualisation?</h3><p>Data visualisation is showing data as charts, maps or tables so people can see a pattern and act on it. A good one answers a specific question, uses the simplest chart that fits and highlights the one thing that matters.</p><h3>Which chart should I use to compare categories?</h3><p>Use a bar chart sorted by value. Switch to horizontal bars when labels are long, start the axis at zero, and colour one bar if the story is about one bar.</p><h3>Which chart is best for change over time?</h3><p>A line chart, when the order of time matters and you have more than a handful of points. Label the line directly. With five points or fewer, columns are fine.</p><h3>Should a bar chart always start at zero?</h3><p>Yes. A bar's length is the value, so cutting the axis makes small differences look large. Line charts can start elsewhere if you label the axis clearly.</p><h3>Which colours are safe for colour-blind readers?</h3><p>Never rely on red against green alone. The Okabe-Ito set (orange #E69F00, sky blue #56B4E9, green #009E73, yellow #F0E442, blue #0072B2, vermilion #D55E00, purple #CC79A7) stays distinguishable for the common types of colour blindness. Check your chart in greyscale too.</p><h3>Is the Data Playbook free?</h3><p>Yes. No sign-up, no email gate. Use and share it with credit.</p></section>
-<p class="pb-note">Free to use and share with credit. Practical guidance, not peer-reviewed research. Spotted an error or want a topic covered? <a href="/contact">Tell me</a>.</p>
-<section class="contact-band wrap"><div><p class="eyebrow">Get in touch</p><h2>Working on something tricky?</h2><p>If you're wrestling with how to analyse, measure or present evidence in your organisation, I'd like to hear about it.</p></div><a class="button" href="/contact">Get in touch <span aria-hidden="true">↗</span></a></section>
-</main><footer class="footer sticker-footer"><div class="wrap"><div class="footer-stage"><div class="footer-portrait"><span class="speech-bubble">Any questions?</span><img src="phil-sticker.webp" alt="" width="710" height="950" loading="lazy"></div><nav class="footer-menu" aria-label="Footer navigation"><a href="/work"><span>01</span>My work</a><a href="/about"><span>02</span>About</a><a href="/speaking"><span>03</span>Speaking & media</a><a href="/writing"><span>04</span>Research</a><a href="/playbook"><span>05</span>Data Playbook</a><a href="/contact"><span>06</span>Get in touch ↗</a></nav></div><div class="footer-bottom"><p>© 2026 Phil Pegram. Views my own, not my employer's.</p><div><a href="https://www.linkedin.com/in/philpegram" rel="me">LinkedIn ↗</a><a href="/speaking#organisers">Bio & headshot</a><a href="/contact">Contact</a></div></div></div></footer></body></html>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/" class="brand" aria-label="Phil Pegram home">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M8 31V9h11a7 7 0 0 1 0 14H8M22 31V18h7a5 5 0 0 1 0 10h-7" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+        </svg>
+        <span>Phil Pegram</span>
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu <span aria-hidden="true">+</span></button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="/work">My work</a>
+        <a href="/about">About</a>
+        <a href="/speaking">Speaking</a>
+        <a href="/writing">Research</a>
+        <a href="/playbook" aria-current="page">Playbook</a>
+        <a class="nav-contact" href="/contact">Get in touch ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="pbSharedBanner" class="pb-shared-banner" hidden role="region" aria-label="Shared pre-flight brief loaded">
+      <div class="wrap pb-shared-in">
+        <p id="pbSharedText"></p>
+        <div class="pb-shared-acts">
+          <a href="#preflight-checklist" class="pb-banner-btn">Jump to checklist ↓</a>
+          <button type="button" id="pbSharedClose" class="pb-banner-btn" aria-label="Dismiss notice">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="wrap page-intro pb-hero">
+      <nav class="pb-crumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Data Playbook</li>
+        </ol>
+      </nav>
+      <p class="eyebrow">The Data Playbook / Free practitioner guide</p>
+      <h1>Analyse it. Chart it.<br><span class="pink">Land it.</span></h1>
+      <p class="lead">Data visualisation is turning numbers into pictures people read correctly. That's the easy half. This playbook covers the rest: asking the right question first, then landing the answer with the people who have to decide. 18 short lessons, interactive chart labs, and a 12-point pre-flight checklist. No sign-up.</p>
+      <p class="pb-byline">By <a href="/about">Phil Pegram</a>, Head of Insights, Analytics and Market Research at TalkTalk · Updated <time datetime="2026-12-05">5 December 2026</time> · Nothing leaves your browser.</p>
+
+      <div class="pb-quickbar" role="navigation" aria-label="Quick-jump tools">
+        <a href="#1-1-start-with-decision" class="pb-qpill"><span>01</span> Frame a decision</a>
+        <a href="#chart-picker" class="pb-qpill"><span>02</span> Pick a chart</a>
+        <a href="#colour-blind-palette" class="pb-qpill"><span>03</span> Test your colours</a>
+        <a href="#preflight-checklist" class="pb-qpill pb-qpill-hi"><span>04</span> Run the checklist</a>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="wrap"><p class="pb-warn">Interactive labs and palette tools work best with JavaScript enabled. Every lesson, table and reference rule below remains fully readable without it.</p></div>
+    </noscript>
+
+    <!-- Mobile / tablet sticky section switcher -->
+    <div class="pb-mob-bar" id="pbMobBar">
+      <div class="wrap pb-mob-bar-in">
+        <button type="button" id="pbMobJumpBtn" class="pb-mob-trigger" aria-expanded="false" aria-controls="pbMobDrawer">
+          <span class="pb-mob-kicker">On this page</span>
+          <strong id="pbMobJumpLabel">00 Start here</strong>
+          <span class="pb-mob-chev" aria-hidden="true">▾</span>
+        </button>
+        <a href="#preflight-checklist" class="pb-mob-quick">Checklist</a>
+      </div>
+    </div>
+
+    <div id="pbMobDrawer" class="pb-drawer" hidden role="dialog" aria-modal="true" aria-label="Playbook table of contents">
+      <div class="pb-drawer-panel">
+        <div class="pb-drawer-head">
+          <strong>On this page</strong>
+          <button type="button" id="pbMobDrawerClose" class="pb-icon-btn" aria-label="Close contents">✕</button>
+        </div>
+        <nav aria-label="Playbook sections (mobile)">
+          <ul id="pbMobTocList" class="pb-toc-list"></ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main two-column handbook layout -->
+    <div class="wrap pb-shell">
+      <aside class="pb-rail" aria-label="Table of contents">
+        <div class="pb-rail-inner">
+          <p class="pb-rail-title">On this page</p>
+          <nav id="pbTocNav" aria-label="Playbook chapters">
+            <ul class="pb-toc-list">
+              <li class="pb-toc-group"><a href="#folder-00" data-toc="folder-00"><span>00</span> Start here</a></li>
+              <li><a href="#0-1-how-it-works" data-toc="0-1-how-it-works">0.1 How this works</a></li>
+              <li><a href="#0-2-who-it-is-for" data-toc="0-2-who-it-is-for">0.2 Who it is for</a></li>
+
+              <li class="pb-toc-group"><a href="#folder-01" data-toc="folder-01"><span>01</span> Analyse it properly</a></li>
+              <li><a href="#1-1-start-with-decision" data-toc="1-1-start-with-decision">1.1 Start with the decision</a></li>
+              <li><a href="#1-2-driver-tree" data-toc="1-2-driver-tree">1.2 Driver tree</a></li>
+              <li><a href="#1-3-check-the-data" data-toc="1-3-check-the-data">1.3 Check the data</a></li>
+              <li><a href="#signal-vs-noise" data-toc="signal-vs-noise">1.4 Signal vs noise (XmR)</a></li>
+              <li><a href="#1-5-correlation-cause" data-toc="1-5-correlation-cause">1.5 Correlation &amp; cause</a></li>
+              <li><a href="#communicating-uncertainty" data-toc="communicating-uncertainty">1.6 Say how sure you are</a></li>
+
+              <li class="pb-toc-group"><a href="#folder-02" data-toc="folder-02"><span>02</span> Draw it honestly</a></li>
+              <li><a href="#chart-picker" data-toc="chart-picker">2.1 Pick the right chart</a></li>
+              <li><a href="#2-2-credibility-killers" data-toc="2-2-credibility-killers">2.2 Credibility killers</a></li>
+              <li><a href="#2-3-guide-the-eye" data-toc="2-3-guide-the-eye">2.3 Guide the eye</a></li>
+              <li><a href="#2-4-give-it-context" data-toc="2-4-give-it-context">2.4 Give it context</a></li>
+              <li><a href="#2-5-case-for-tables" data-toc="2-5-case-for-tables">2.5 A case for tables</a></li>
+              <li><a href="#2-6-small-multiples" data-toc="2-6-small-multiples">2.6 Small multiples</a></li>
+              <li><a href="#colour-blind-palette" data-toc="colour-blind-palette">2.7 Colour &amp; CVD tester</a></li>
+
+              <li class="pb-toc-group"><a href="#folder-03" data-toc="folder-03"><span>03</span> Land it with people</a></li>
+              <li><a href="#3-1-insight-titles" data-toc="3-1-insight-titles">3.1 Titles that say so what</a></li>
+              <li><a href="#3-2-narrative-order" data-toc="3-2-narrative-order">3.2 Problem to action</a></li>
+              <li><a href="#3-3-presenting-under-pressure" data-toc="3-3-presenting-under-pressure">3.3 Under pressure</a></li>
+              <li><a href="#3-4-handling-the-sceptic" data-toc="3-4-handling-the-sceptic">3.4 Handling the sceptic</a></li>
+              <li><a href="#3-5-lost-the-room" data-toc="3-5-lost-the-room">3.5 When you lose the room</a></li>
+
+              <li class="pb-toc-group"><a href="#folder-04" data-toc="folder-04"><span>04</span> Toolkit</a></li>
+              <li><a href="#preflight-checklist" data-toc="preflight-checklist">4.1 Pre-flight checklist</a></li>
+              <li><a href="#4-2-further-reading" data-toc="4-2-further-reading">4.2 Further reading &amp; tools</a></li>
+              <li class="pb-toc-group"><a href="#faq" data-toc="faq"><span>?</span> Common questions</a></li>
+            </ul>
+          </nav>
+          <a href="#top" class="pb-backtop">Back to top ↑</a>
+        </div>
+      </aside>
+
+      <div class="pb-content">
+
+        <!-- ==================== FOLDER 00 ==================== -->
+        <section id="folder-00" class="pb-folder" aria-labelledby="h-folder-00">
+          <div class="pb-folder-head">
+            <span class="pb-folder-num">00</span>
+            <div>
+              <h2 id="h-folder-00">Start here</h2>
+              <p class="pb-folder-sub">Two minutes, then pick a folder.</p>
+            </div>
+          </div>
+
+          <article id="0-1-how-it-works" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-exp">Explanation</span>
+                <h3>0.1 How this playbook works</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="0-1-how-it-works" aria-label="Copy link to section 0.1">#</button>
+            </div>
+            <p class="pb-prose">Analysis first, then the chart, then the room. That is the order most data work fails in. Someone asks a vague question, the analysis answers a different one, and the slide ends up decorating a decision that was already made. Each folder fixes one stage.</p>
+            <div class="pb-folder-grid">
+              <a href="#folder-01" class="pb-fcard"><b>01</b><strong>Analyse it properly</strong><span>Get to an answer you can defend.</span></a>
+              <a href="#folder-02" class="pb-fcard"><b>02</b><strong>Draw it honestly</strong><span>Make people read what you meant.</span></a>
+              <a href="#folder-03" class="pb-fcard"><b>03</b><strong>Land it with people</strong><span>Titles, structure and pushback.</span></a>
+              <a href="#folder-04" class="pb-fcard"><b>04</b><strong>Toolkit</strong><span>A checklist and palettes to use today.</span></a>
+            </div>
+            <p class="pb-callout"><strong>My test for everything here:</strong> would this change what someone decides? If not, it's decoration.</p>
+          </article>
+
+          <article id="0-2-who-it-is-for" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-exp">Explanation</span>
+                <h3>0.2 Who it is for</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="0-2-who-it-is-for" aria-label="Copy link to section 0.2">#</button>
+            </div>
+            <p class="pb-prose">Anyone who makes or reads charts at work. No coding needed. You do need to be willing to be wrong in public, which is the real skill. This is my practical view, drawn from 12 years in British Army intelligence, insight leadership, and doctoral study on how organisations use evidence. It is practical guidance, not peer-reviewed research, and it does not speak for my employer.</p>
+          </article>
+        </section>
+
+        <!-- ==================== FOLDER 01 ==================== -->
+        <section id="folder-01" class="pb-folder" aria-labelledby="h-folder-01">
+          <div class="pb-folder-head">
+            <span class="pb-folder-num">01</span>
+            <div>
+              <h2 id="h-folder-01">Analyse it properly</h2>
+              <p class="pb-folder-sub">Before anyone sees a chart.</p>
+            </div>
+          </div>
+
+          <!-- 1.1 Decision Sentence Builder -->
+          <article id="1-1-start-with-decision" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-tool">How-to · Tool</span>
+                <h3>1.1 Start with the decision, not the dataset</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="1-1-start-with-decision" aria-label="Copy link to section 1.1">#</button>
+            </div>
+            <p class="pb-leadline">No decision, no analysis. Write the sentence before you open the data.</p>
+
+            <ul class="pb-rules">
+              <li><strong>A decision:</strong> Name it, and name the decision-maker.</li>
+              <li><strong>A date:</strong> Specific, measurable and time-bound.</li>
+              <li><strong>The right size:</strong> Narrow enough to answer, not a fragment of something bigger.</li>
+              <li><strong>Reversibility:</strong> Know whether it is a <em>one-way door</em> (hard to undo — slow down) or a <em>two-way door</em> (reversible — set a good-enough threshold and review date).</li>
+            </ul>
+
+            <div class="pb-lab pb-lab-dark" aria-label="Interactive decision sentence builder">
+              <p class="pb-lab-eyebrow">Interactive builder · Saved locally only</p>
+              <div class="pb-form-grid">
+                <label class="pb-field pb-field-full">
+                  <span>We need to decide whether to…</span>
+                  <input id="pbDecAction" type="text" maxlength="140" placeholder="e.g. cut paid search by 20% and fund onboarding fixes">
+                </label>
+                <label class="pb-field">
+                  <span>Decision-maker</span>
+                  <input id="pbDecOwner" type="text" maxlength="60" placeholder="e.g. VP Commercial (Sarah)">
+                </label>
+                <label class="pb-field">
+                  <span>By when?</span>
+                  <input id="pbDecDate" type="date">
+                </label>
+                <label class="pb-field pb-field-full">
+                  <span>The analysis will change the answer if…</span>
+                  <input id="pbDecChange" type="text" maxlength="160" placeholder="e.g. onboarding cohort lifts 90-day retention by at least 2.5pp">
+                </label>
+              </div>
+
+              <div class="pb-row-inline">
+                <span class="pb-small-label" id="pbDoorLbl">Reversibility</span>
+                <div id="pbDoorGroup" class="pb-seg" role="radiogroup" aria-labelledby="pbDoorLbl">
+                  <button type="button" role="radio" aria-checked="true" data-door="type2" class="on">Type 2 · Two-way door (reversible)</button>
+                  <button type="button" role="radio" aria-checked="false" data-door="type1">Type 1 · One-way door (hard to undo)</button>
+                </div>
+              </div>
+
+              <div id="pbDecLint" class="pb-lint" aria-live="polite"></div>
+              <div id="pbDecPreview" class="pb-preview-box"></div>
+
+              <div class="pb-btn-row">
+                <button type="button" id="pbDecCopy" class="button">Copy for Slack / email</button>
+                <button type="button" id="pbDecShare" class="pb-chip">Copy shareable brief link</button>
+              </div>
+            </div>
+
+            <p class="pb-callout"><strong>If you cannot finish the sentence:</strong> nobody has agreed who decides. That is why everyone keeps asking for "a bit more analysis". <a href="/decision-profile">Test how you weigh evidence vs speed in the 7-minute diagnostic ↗</a></p>
+
+            <details class="pb-evidence">
+              <summary>Why this works (the evidence)</summary>
+              <div>
+                <p><strong>Decision hygiene:</strong> Kahneman, Sibony and Sunstein (<em>Noise</em>, 2021) emphasise defining decision criteria and ownership before inspecting favoured options to resist premature intuition and reduce unwanted judgement variance.</p>
+                <p><strong>Reversibility &amp; satisficing:</strong> Jeff Bezos's 2015 shareholder letter operationalised Herbert Simon's bounded rationality into Type 1 (one-way door) vs Type 2 (two-way door) choices, reserving heavy analysis for irreversible bets while using clear "good enough" satisficing bars for reversible ones.</p>
+                <p><strong>Organisational capacity:</strong> My <a href="/evidence-capacity">DBA literature review at Teesside University</a> separates <em>evidence capacity</em> (funded analytical time and clear governance) from <em>evidence use</em> — without named decision ownership, reporting crowds out learning.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- 1.2 Driver Tree -->
+          <article id="1-2-driver-tree" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-how">How-to · Interactive</span>
+                <h3>1.2 Break the problem into a driver tree</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="1-2-driver-tree" aria-label="Copy link to section 1.2">#</button>
+            </div>
+            <p class="pb-leadline">Split the outcome into parts that do not overlap, until each part can be measured.</p>
+
+            <div class="pb-lab pb-lab-cream">
+              <div class="pb-lab-bar">
+                <p class="pb-lab-eyebrow pb-ink-rose">Tap a box to split it further · Solid = arithmetic · Dashed = belief</p>
+                <div class="pb-mini-btns">
+                  <button type="button" id="pbTreeExpandAll" class="pb-light-btn">Expand all</button>
+                  <button type="button" id="pbTreeReset" class="pb-light-btn">Reset</button>
+                </div>
+              </div>
+              <div id="pbTreeStage" class="pb-tree-stage"></div>
+              <p id="pbTreeStatus" class="pb-sr" role="status" aria-live="polite"></p>
+            </div>
+
+            <p class="pb-prose">Two to four levels is usually enough. Write a hypothesis against each branch and test it. Keep the ones that survive in the story. Your audience does not need a tour of every dead end. Pair any target you push with its counterweight so teams cannot game the number at the customer's expense.</p>
+            <p class="pb-callout"><strong>Watch for overlap:</strong> if the same customer sits in two boxes, your arithmetic will flatter you. Ready to build one with named owners and what-if levers? <a href="/kpi-tree">Open the KPI Tree Workshop ↗</a></p>
+
+            <details class="pb-evidence">
+              <summary>Why this works (the evidence)</summary>
+              <div>
+                <p><strong>Goodhart's and Campbell's Laws:</strong> Economist Charles Goodhart (1975) warned that statistical regularities collapse under control pressure — distilled by anthropologist Marilyn Strathern (1997) as <em>"When a measure becomes a target, it ceases to be a good measure"</em>. Donald Campbell (1979) documented how heavily pressured social indicators corrupt the processes they monitor. Pairing targets with explicit guardrails protects against unintended gaming.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- 1.3 Check the data -->
+          <article id="1-3-check-the-data" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-how">How-to</span>
+                <h3>1.3 Check the data before you trust it</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="1-3-check-the-data" aria-label="Copy link to section 1.3">#</button>
+            </div>
+            <p class="pb-leadline">Five minutes of reconciliation beats finding out in the meeting.</p>
+
+            <ul class="pb-rules">
+              <li><strong>Count it:</strong> Do the totals match the source system or the finance number?</li>
+              <li><strong>Check the edges:</strong> Minimums, maximums, blanks, zeros and dates in the future.</li>
+              <li><strong>Check the definition:</strong> "Active customer" means something different in every team.</li>
+              <li><strong>Check the history:</strong> Did a definition or system change during the period?</li>
+              <li><strong>Ask who made it:</strong> Data is collected by people with incentives.</li>
+            </ul>
+
+            <div class="pb-trap-grid">
+              <div class="pb-trap">
+                <strong>Trap: Simpson's Paradox</strong>
+                <p>A trend visible in every segment can reverse when combined if segment mix shifts. Always split an aggregate total by customer type, channel or period before acting.</p>
+              </div>
+              <div class="pb-trap">
+                <strong>Trap: Survivorship Bias</strong>
+                <p>Analysing only customers who stayed, responded or completed a journey hides the ones who walked away — making flat satisfaction look healthy while churn climbs.</p>
+              </div>
+            </div>
+
+            <p class="pb-prose pb-subnote">Seeing teams produce flattering numbers under reporting pressure? Read my <a href="/evidence-capacity">evidence capacity research brief ↗</a> on how commissioning incentives distort analytical learning.</p>
+          </article>
+
+          <!-- 1.4 Signal vs Noise (Wheeler XmR + 40 Cuts) -->
+          <article id="signal-vs-noise" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-tool">Tool · Interactive</span>
+                <h3>1.4 Separate signal from noise</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="signal-vs-noise" aria-label="Copy link to section 1.4">#</button>
+            </div>
+            <p class="pb-leadline">Know how much a metric normally moves before you explain a move.</p>
+
+            <div class="pb-lab pb-lab-cream">
+              <div class="pb-lab-bar">
+                <p class="pb-lab-eyebrow pb-ink-rose">Wheeler Process Behaviour Chart (XmR · 24 periods)</p>
+                <div class="pb-mini-btns">
+                  <button type="button" id="pbXmrRoll" class="pb-light-btn pb-light-btn-hi">Roll routine noise</button>
+                  <button type="button" id="pbXmrShift" class="pb-light-btn">Add a real shift</button>
+                </div>
+              </div>
+              <label class="pb-toggle-inline">
+                <input type="checkbox" id="pbXmrMomToggle">
+                <span>Compare vs naive &ge;8% month-on-month rule (counts false alarms avoided)</span>
+              </label>
+
+              <div class="pb-plot-white pb-plot-xmr">
+                <svg id="pbXmrSvg" viewBox="0 0 680 250" role="img" aria-label="XmR process behaviour chart plotting 24 metric periods with upper and lower natural process limits"></svg>
+              </div>
+              <p id="pbXmrReadout" class="pb-lab-readout" aria-live="polite"></p>
+
+              <details class="pb-data-table">
+                <summary>View chart data table</summary>
+                <div class="pb-tablewrap">
+                  <table class="pb-table">
+                    <thead><tr><th>Period</th><th class="num">Value</th><th class="num">Moving range</th><th>Signal status</th></tr></thead>
+                    <tbody id="pbXmrTableBody"></tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+
+            <ul class="pb-rules">
+              <li>Compare like with like: same season, same length, same population.</li>
+              <li>A 20% rise from five customers is <strong>one</strong> customer.</li>
+              <li>Look at twenty cuts of the data and one will look "significant" by chance (at 5%). Look at forty and you should expect two. Always say how many cuts you checked.</li>
+            </ul>
+
+            <div class="pb-lab pb-lab-cream pb-mt">
+              <div class="pb-lab-bar">
+                <p class="pb-lab-eyebrow pb-ink-rose">Multiple-testing simulator · Pure noise, zero real effect</p>
+                <button type="button" id="pbCutsBtn" class="pb-light-btn pb-light-btn-hi">Slice into 40 random cuts</button>
+              </div>
+              <div class="pb-plot-white pb-plot-cuts">
+                <svg id="pbCutsSvg" viewBox="0 0 680 155" role="img" aria-label="Dot plot of 40 random pure-noise cuts showing false positives crossing the 5 percent threshold"></svg>
+              </div>
+              <p id="pbCutsReadout" class="pb-lab-readout" aria-live="polite"></p>
+            </div>
+
+            <details class="pb-evidence">
+              <summary>Why this works (the evidence)</summary>
+              <div>
+                <p><strong>Wheeler's XmR limits:</strong> In <em>Understanding Variation</em> (1993), Donald J. Wheeler sets natural process limits at the average plus or minus 2.66 times the average consecutive moving range (mR-bar). Across 5,000 simulated 24-period stable metrics (mean 100, SD 5), reacting to 8% month-on-month swings triggers false alarms in 99.6% of charts and ±2 SD bands fire in 71.8%, compared with 6.3% for XmR Rule 1 and 3.8% for an 8-point run. Conversely, when a real +3.6σ midpoint step shift hits, overall ±3 SD inflates to mask it (0.0% detection), whereas XmR catches 76.3%.</p>
+                <p><strong>Caveat:</strong> As Michel Baudin notes, the 2.66 and 3.27 constants derive from Gaussian assumptions and the moving-range chart signals roughly three times more often than the individuals chart on stable normal data (~1% vs ~0.3%). Treat XmR limits as disciplined economic action filters, not exact probability bounds.</p>
+                <p><strong>Multiple cuts:</strong> At α = 0.05 across independent noise tests, 20 cuts give a 64.2% chance of at least one false positive (1.00 expected) and 40 cuts give an 87.1% chance (2.00 expected).</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- 1.5 Correlation & cause -->
+          <article id="1-5-correlation-cause" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-exp">Explanation</span>
+                <h3>1.5 Correlation, cause and what you can claim</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="1-5-correlation-cause" aria-label="Copy link to section 1.5">#</button>
+            </div>
+            <p class="pb-leadline">Match your claim to your evidence. These are three different sentences.</p>
+
+            <ol class="pb-ladder">
+              <li><span>Step 1</span><strong>Move together</strong><p>Observational association. Useful for spotting where to look; never enough on its own to prove what caused what.</p></li>
+              <li><span>Step 2</span><strong>Probably drives</strong><p>Association supported by timing, plausible mechanism, consistent segment checks and ruled-out confounders.</p></li>
+              <li><span>Step 3</span><strong>Caused</strong><p>Tested by a controlled intervention, holdout experiment or clean natural experiment isolating the change.</p></li>
+            </ol>
+
+            <p class="pb-callout"><strong>Habit to build (mini-premortem):</strong> before presenting, assume your recommendation failed six months from now. Write down the two best alternative explanations for your data and say what you did to test them.</p>
+
+            <details class="pb-evidence">
+              <summary>Why this works (the evidence)</summary>
+              <div>
+                <p><strong>Causal hygiene:</strong> Austin Bradford Hill's (1965) considerations and Judea Pearl's (2000) Structural Causal Model clarify why observational correlations cannot identify intervention effects without ruling out confounders.</p>
+                <p><strong>Project premortems:</strong> Gary Klein (<em>Harvard Business Review</em>, 2007), building on Mitchell, Russo and Pennington's (1989) prospective hindsight research, showed that imagining a failure has already happened makes teams far more willing to surface hidden assumptions and alternative explanations.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- 1.6 Say how sure you are (PHIA Yardstick) -->
+          <article id="communicating-uncertainty" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-tool">Tool · Interactive</span>
+                <h3>1.6 Say how sure you are</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="communicating-uncertainty" aria-label="Copy link to section 1.6">#</button>
+            </div>
+            <p class="pb-leadline">Give a range, say how confident you are, and name what would change your mind.</p>
+
+            <div class="pb-compare-pair">
+              <div class="pb-ex pb-ex-bad">
+                <span>Weak</span>
+                <p>Churn will fall 4.2% next quarter.</p>
+              </div>
+              <div class="pb-ex pb-ex-good">
+                <span>Better</span>
+                <p>We expect churn to fall by 2 to 5 points. We are fairly confident in the direction and less sure of the size, which depends on how many customers take the offer.</p>
+              </div>
+            </div>
+
+            <div class="pb-plot-white pb-range-fig">
+              <svg viewBox="0 0 640 86" role="img" aria-label="Range plot showing expected churn reduction between 2 and 5 percentage points with a best guess at 3.5 points">
+                <line x1="40" y1="42" x2="600" y2="42" stroke="#757c94" stroke-width="2"/>
+                <line x1="40" y1="36" x2="40" y2="48" stroke="#757c94" stroke-width="2"/>
+                <line x1="226" y1="36" x2="226" y2="48" stroke="#757c94" stroke-width="2"/>
+                <line x1="413" y1="36" x2="413" y2="48" stroke="#757c94" stroke-width="2"/>
+                <line x1="600" y1="36" x2="600" y2="48" stroke="#757c94" stroke-width="2"/>
+                <rect x="226" y="34" width="280" height="16" rx="8" fill="#d65a88" opacity="0.28" stroke="#b03060" stroke-width="2"/>
+                <circle cx="366" cy="42" r="8" fill="#b03060" stroke="#ffffff" stroke-width="2.5"/>
+                <text x="366" y="20" text-anchor="middle" fill="#a32657" font-size="13" font-weight="700">Best guess (3.5pp) · Expected range 2 to 5pp</text>
+                <text x="40" y="70" text-anchor="middle" fill="#4d5369" font-size="13">0</text>
+                <text x="226" y="70" text-anchor="middle" fill="#4d5369" font-size="13">2</text>
+                <text x="413" y="70" text-anchor="middle" fill="#4d5369" font-size="13">4</text>
+                <text x="600" y="70" text-anchor="middle" fill="#4d5369" font-size="13">6 pp</text>
+              </svg>
+            </div>
+
+            <div class="pb-lab pb-lab-dark pb-mt" aria-label="UK PHIA Probability Yardstick builder">
+              <p class="pb-lab-eyebrow">UK Intelligence PHIA Probability Yardstick + Analytical Confidence (AnCR)</p>
+              <p class="pb-prose-sm">Separate <strong>probability</strong> (how likely the outcome is) from <strong>confidence</strong> (how solid your evidence is). You can judge something <em>Likely</em> with <em>Low confidence</em> when data are thin.</p>
+
+              <span class="pb-small-label" id="pbPhiaLbl">1. Choose probability band (gaps are deliberate to avoid false precision)</span>
+              <div id="pbPhiaGroup" class="pb-phia-grid" role="radiogroup" aria-labelledby="pbPhiaLbl">
+                <button type="button" role="radio" aria-checked="false" data-phia="0"><b>Remote Chance</b><span>&gt;0% – &approx;5%</span></button>
+                <button type="button" role="radio" aria-checked="false" data-phia="1"><b>Highly Unlikely</b><span>&approx;10% – &approx;20%</span></button>
+                <button type="button" role="radio" aria-checked="false" data-phia="2"><b>Unlikely</b><span>&approx;25% – &approx;35%</span></button>
+                <button type="button" role="radio" aria-checked="false" data-phia="3"><b>Realistic Possibility</b><span>&approx;40% – &lt;50%</span></button>
+                <button type="button" role="radio" aria-checked="true" data-phia="4" class="on"><b>Likely / Probable</b><span>&approx;55% – &approx;75%</span></button>
+                <button type="button" role="radio" aria-checked="false" data-phia="5"><b>Highly Likely</b><span>&approx;80% – &approx;90%</span></button>
+                <button type="button" role="radio" aria-checked="false" data-phia="6"><b>Almost Certain</b><span>&approx;95% – &lt;100%</span></button>
+              </div>
+              <p id="pbPhiaWarn" class="pb-phia-warn" hidden></p>
+
+              <div class="pb-row-inline">
+                <span class="pb-small-label" id="pbAncrLbl">2. Evidence confidence (AnCR)</span>
+                <div id="pbAncrGroup" class="pb-seg pb-seg-3" role="radiogroup" aria-labelledby="pbAncrLbl">
+                  <button type="button" role="radio" aria-checked="false" data-ancr="low">Low confidence</button>
+                  <button type="button" role="radio" aria-checked="true" data-ancr="moderate" class="on">Moderate confidence</button>
+                  <button type="button" role="radio" aria-checked="false" data-ancr="high">High confidence</button>
+                </div>
+              </div>
+
+              <label class="pb-field pb-field-full pb-mt-sm">
+                <span>3. What would change our mind?</span>
+                <input id="pbPhiaRevise" type="text" maxlength="140" placeholder="e.g. if holdout retention slips below +1.5pp after four weeks">
+              </label>
+
+              <div id="pbPhiaOut" class="pb-preview-box"></div>
+              <div class="pb-btn-row">
+                <button type="button" id="pbPhiaCopy" class="button">Copy executive statement</button>
+                <button type="button" id="pbPhiaPng" class="pb-chip">Download Yardstick card (PNG) ↓</button>
+              </div>
+            </div>
+
+            <p class="pb-prose pb-subnote">Want to test your own judgement calibration under pressure? Try the <a href="/decision-profile">Reasoning &amp; Decision-Style Diagnostic ↗</a>.</p>
+
+            <details class="pb-evidence">
+              <summary>Why this works (the evidence)</summary>
+              <div>
+                <p><strong>Numeric uncertainty protects trust:</strong> van der Bles, Spiegelhalter, Freeman and van der Linden (<em>PNAS</em>, 2020) showed that reporting numeric uncertainty exerted only a minor effect on public trust, whereas vague verbal hedging caused a sharper dip in source trustworthiness (d = −0.21). A preregistered 2025 <em>PNAS Nexus</em> study (1,601 participants) further found that when evidence contradicted readers' prior beliefs, communicating uncertainty actually <em>increased</em> trust in both the information and its source.</p>
+                <p><strong>UK PHIA &amp; AnCR:</strong> Published in GOV.UK's March 2025 guidance <em>Explaining Uncertainty in UK Intelligence Assessment</em>. Always print the numeric percentage band beside the phrase: empirical studies show readers systematically over-read "Realistic Possibility" as ~60% (intended 40–50%) and "Remote Chance" as ~28% (intended ≤5%) when words appear alone.</p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <!-- ==================== FOLDER 02 ==================== -->
+        <section id="folder-02" class="pb-folder" aria-labelledby="h-folder-02">
+          <div class="pb-folder-head">
+            <span class="pb-folder-num">02</span>
+            <div>
+              <h2 id="h-folder-02">Draw it honestly</h2>
+              <p class="pb-folder-sub">Charts people read correctly.</p>
+            </div>
+          </div>
+
+          <!-- 2.1 Chart Picker -->
+          <article id="chart-picker" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-ref">Reference · Tool</span>
+                <h3>2.1 Pick the right chart</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="chart-picker" aria-label="Copy link to section 2.1">#</button>
+            </div>
+            <p class="pb-leadline">Choose the chart from the question, not from what the software offers.</p>
+
+            <div class="pb-lab pb-lab-cream">
+              <p class="pb-lab-eyebrow pb-ink-rose" id="pbChartQ">What are you trying to show?</p>
+              <div id="pbChartTabs" class="pb-picker-grid" role="tablist" aria-labelledby="pbChartQ">
+                <button type="button" role="tab" aria-selected="true" data-chart="compare" class="on">Compare categories</button>
+                <button type="button" role="tab" aria-selected="false" data-chart="time">Change over time</button>
+                <button type="button" role="tab" aria-selected="false" data-chart="parts">Parts of a whole</button>
+                <button type="button" role="tab" aria-selected="false" data-chart="relationship">Relationship between two measures</button>
+                <button type="button" role="tab" aria-selected="false" data-chart="spread">Spread or distribution</button>
+                <button type="button" role="tab" aria-selected="false" data-chart="bridge">How we got from A to B</button>
+                <button type="button" role="tab" aria-selected="false" data-chart="many">Many segments, same measure</button>
+                <button type="button" role="tab" aria-selected="false" data-chart="lookup">Exact values people need to look up</button>
+              </div>
+              <div id="pbChartStage" class="pb-chart-stage" role="tabpanel" aria-live="polite"></div>
+              <div class="pb-lab-foot">
+                <button type="button" id="pbChartLinkCopy" class="pb-light-btn">Copy direct link to this chart choice</button>
+              </div>
+            </div>
+
+            <details class="pb-evidence">
+              <summary>Why this works (the evidence)</summary>
+              <div>
+                <p><strong>Perceptual hierarchy:</strong> Cleveland and McGill (1984) — replicated at scale by Heer and Bostock (CHI 2010) — measured position along a common scale as 1.96× more accurate than angle judgements. That is why sorted bars and dot plots beat pies and bubble charts for comparison.</p>
+                <p><strong>Derived variables &amp; taxonomy:</strong> Categories align with the Financial Times Visual Vocabulary and the ONS Service Manual, which advises plotting derived variables (percentage-point change, rates per 1,000) when relative movement is the actual story.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- 2.2 Credibility Killers Multi-Lab -->
+          <article id="2-2-credibility-killers" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-how">How-to · Interactive</span>
+                <h3>2.2 Credibility killers</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="2-2-credibility-killers" aria-label="Copy link to section 2.2">#</button>
+            </div>
+            <p class="pb-leadline">One bad chart makes people doubt the other twenty.</p>
+
+            <div class="pb-lab pb-lab-cream">
+              <div id="pbKillTabs" class="pb-seg-light" role="tablist" aria-label="Credibility killer demonstrations">
+                <button type="button" role="tab" aria-selected="true" data-kill="axis" class="on">1. Truncated axis</button>
+                <button type="button" role="tab" aria-selected="false" data-kill="dual">2. Dual-axis mirage</button>
+                <button type="button" role="tab" aria-selected="false" data-kill="pie">3. Pie distortions</button>
+              </div>
+              <div id="pbKillStage" class="pb-kill-stage" role="tabpanel"></div>
+            </div>
+
+            <ul class="pb-rules pb-mt">
+              <li><strong>3D effects:</strong> They distort the thing you are measuring.</li>
+              <li><strong>Dual axes:</strong> You can make any two lines look related.</li>
+              <li><strong>Eight-slice pies:</strong> Nobody can rank them (UK Government Analysis Function caps pies at 5 slices; ONS advises 6 or fewer).</li>
+              <li><strong>Cherry-picked dates:</strong> Start where it suits you and someone will notice.</li>
+              <li><strong>Missing units:</strong> Pounds, thousands, percent or percentage points?</li>
+            </ul>
+
+            <details class="pb-evidence">
+              <summary>Why this works (the evidence)</summary>
+              <div>
+                <p><strong>Truncated bars:</strong> Yang et al. (<em>Journal of Applied Research in Memory and Cognition</em>, 2021) found 83.5% of viewers judged gaps on truncated bar charts as larger — a distortion that persisted even immediately after explicit warnings. Correll, Bertini and Franconeri (CHI 2020) confirmed that even visible axis-break cues fail to remove the bias.</p>
+                <p><strong>Pie distortions:</strong> Across 6,420 trials (Kosara &amp; Skau, EuroVis 2016), plain donuts (1.000 mean log error) matched plain pies (1.032), whereas exploding a slice lifted error from 1.151 to 1.236, enlarging one slice caused 1.6× overestimation, and elliptical 3D tilt degraded accuracy to 1.570 (+36.4%).</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- 2.3 Guide the eye + Squint test -->
+          <article id="2-3-guide-the-eye" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-how">How-to · Interactive</span>
+                <h3>2.3 Guide the eye</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="2-3-guide-the-eye" aria-label="Copy link to section 2.3">#</button>
+            </div>
+            <p class="pb-leadline">Start grey. Add one loud colour for the thing that matters.</p>
+
+            <div class="pb-lab pb-lab-cream">
+              <div class="pb-lab-bar">
+                <div id="pbEyeGroup" class="pb-seg-light pb-seg-compact" role="radiogroup" aria-label="Visual hierarchy mode">
+                  <button type="button" role="radio" aria-checked="false" data-eye="loud">Everything loud</button>
+                  <button type="button" role="radio" aria-checked="true" data-eye="focus" class="on">One highlight</button>
+                </div>
+                <button type="button" id="pbSquintBtn" class="pb-light-btn" aria-pressed="false">Run Squint Test (blur)</button>
+              </div>
+              <div id="pbEyeSvgWrap" class="pb-plot-white pb-plot-eye"></div>
+            </div>
+
+            <ul class="pb-rules pb-mt">
+              <li>Delete gridlines, borders and legends you do not need.</li>
+              <li>Label bars and lines directly, so the eye does not ping-pong to a legend.</li>
+              <li>Use size, bold and position sparingly. Each one is a vote for attention.</li>
+            </ul>
+            <p class="pb-callout"><strong>Squint test:</strong> Blur your eyes (or click the button above). If the one thing that matters is not the first thing you see, redraw it.</p>
+
+            <details class="pb-evidence">
+              <summary>Why this works (the evidence)</summary>
+              <div>
+                <p><strong>Grey-first hierarchy:</strong> Edward Tufte (2001, p. 154) observed that varying shades of grey supply an immediately legible visual order without decorative clutter, allowing a single high-contrast focal hue — here Deep Rose (<code>#B03060</code>) against muted grey (<code>#B8BECE</code>, 3.29:1 adjacent ratio and &Delta;E = 35.5 in greyscale) — to carry the message cleanly.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- 2.4 Give it context -->
+          <article id="2-4-give-it-context" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-exp">Explanation</span>
+                <h3>2.4 Give it context</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="2-4-give-it-context" aria-label="Copy link to section 2.4">#</button>
+            </div>
+            <p class="pb-leadline">A number alone means nothing. Add one reference.</p>
+
+            <div class="pb-lab pb-lab-cream">
+              <div class="pb-kpi-context">
+                <div class="pb-kpi-big">
+                  <strong>62%</strong>
+                  <span>Customer satisfaction</span>
+                </div>
+                <div class="pb-kpi-refs">
+                  <div><small>Last year</small><b>58%</b> <em class="pb-delta-up">(+4pp)</em></div>
+                  <div><small>Target</small><b>70%</b> <em class="pb-delta-gap">(-8pp short)</em></div>
+                </div>
+              </div>
+              <div class="pb-plot-white pb-mt-sm">
+                <svg viewBox="0 0 640 92" role="img" aria-label="Bullet chart showing 62 percent satisfaction compared with 58 percent last year and a 70 percent target">
+                  <rect x="24" y="34" width="592" height="24" rx="6" fill="#eceef4"/>
+                  <rect x="24" y="38" width="343" height="16" rx="4" fill="#b8bece"/>
+                  <rect x="24" y="38" width="367" height="16" rx="4" fill="#1c2240"/>
+                  <line x1="367" y1="26" x2="367" y2="62" stroke="#1c2240" stroke-width="2"/>
+                  <line x1="438" y1="22" x2="438" y2="66" stroke="#b03060" stroke-width="3.5"/>
+                  <text x="24" y="22" fill="#4d5369" font-size="12" font-weight="600">0%</text>
+                  <text x="343" y="80" text-anchor="end" fill="#4d5369" font-size="12">Last year: 58%</text>
+                  <text x="373" y="22" fill="#1c2240" font-size="12" font-weight="700">Now: 62%</text>
+                  <text x="446" y="80" fill="#a32657" font-size="12" font-weight="700">Target: 70%</text>
+                  <text x="616" y="22" text-anchor="end" fill="#4d5369" font-size="12">100%</text>
+                </svg>
+              </div>
+            </div>
+
+            <p class="pb-prose">62% satisfaction could be good, bad or catastrophic. Against last year and the target, it is a modest gain that still misses the goal. Annotate the chart itself: a short note at the point where something changed ("price rise", "new billing system") does more than a paragraph beneath it.</p>
+          </article>
+
+          <!-- 2.5 A case for tables -->
+          <article id="2-5-case-for-tables" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-ref">Reference</span>
+                <h3>2.5 A case for tables</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="2-5-case-for-tables" aria-label="Copy link to section 2.5">#</button>
+            </div>
+            <p class="pb-leadline">Charts show patterns. Tables let people find their own number.</p>
+
+            <div class="pb-lab pb-lab-cream">
+              <div class="pb-tablewrap">
+                <table class="pb-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Region</th>
+                      <th scope="col" class="num">Sales (&pound;k)</th>
+                      <th scope="col" class="num">Change</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>North</td>
+                      <td class="num">1,240</td>
+                      <td class="num">+4.1%</td>
+                    </tr>
+                    <tr>
+                      <td>Midlands</td>
+                      <td class="num">980</td>
+                      <td class="num">&minus;2.6%</td>
+                    </tr>
+                    <tr class="pb-row-hi">
+                      <td>South <span class="pb-row-tag">Leading</span></td>
+                      <td class="num">1,615</td>
+                      <td class="num">+7.3%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <ul class="pb-rules pb-mt">
+              <li>Right-align numbers and use the same decimal places (with tabular numerals so digits line up vertically).</li>
+              <li>Keep rules light, or use none and rely on spacing.</li>
+              <li>Highlight the row that matters. Do not colour everything.</li>
+            </ul>
+
+            <details class="pb-evidence">
+              <summary>Why this works (the evidence)</summary>
+              <div>
+                <p><strong>Table ergonomics:</strong> Both Stephen Few (<em>Show Me the Numbers</em>) and the Royal Statistical Society's <em>Best Practices for Data Visualisation</em> (Krause, Rennie &amp; Tarran, 2023) stress vertical comparison, right-aligned digits of consistent precision, and splitting crowded multi-metric cells so large and small numbers stand out immediately.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- 2.6 Small multiples -->
+          <article id="2-6-small-multiples" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-how">How-to · Interactive</span>
+                <h3>2.6 Small multiples</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="2-6-small-multiples" aria-label="Copy link to section 2.6">#</button>
+            </div>
+            <p class="pb-leadline">More than four or five lines? Split them into a grid.</p>
+
+            <div class="pb-lab pb-lab-cream">
+              <div id="pbMultGroup" class="pb-seg-light pb-seg-compact" role="radiogroup" aria-label="Multi-line chart layout">
+                <button type="button" role="radio" aria-checked="false" data-mult="messy">One messy chart</button>
+                <button type="button" role="radio" aria-checked="true" data-mult="multiples" class="on">Small multiples</button>
+              </div>
+              <div id="pbMultSvgWrap" class="pb-plot-white pb-plot-mult pb-mt-sm"></div>
+            </div>
+
+            <p class="pb-prose">Use the same scale on every panel, order panels by size or pattern rather than alphabet, and give the panel you are discussing the highlight colour.</p>
+          </article>
+
+          <!-- 2.7 Colour & CVD Tester -->
+          <article id="colour-blind-palette" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-tool">Tool · Reference</span>
+                <h3>2.7 Colour that survives real eyes</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="colour-blind-palette" aria-label="Copy link to section 2.7">#</button>
+            </div>
+            <p class="pb-leadline">Never rely on red against green alone. Some of your audience will not be able to tell them apart. About <a href="https://www.nhs.uk/conditions/colour-vision-deficiency/" target="_blank" rel="noopener noreferrer">1 in 12 men and 1 in 200 women are colour blind</a> (around 3 million people in the UK), so in a room of 30 you should expect at least one.</p>
+
+            <div class="pb-lab pb-lab-cream">
+              <p class="pb-lab-eyebrow pb-ink-rose" id="pbCvdLbl">Machado (2009) linear-RGB vision simulator</p>
+              <div id="pbCvdGroup" class="pb-cvd-pills" role="radiogroup" aria-labelledby="pbCvdLbl">
+                <button type="button" role="radio" aria-checked="true" data-cvd="typical" class="on">Typical vision</button>
+                <button type="button" role="radio" aria-checked="false" data-cvd="deuteranopia">Deuteranopia (green-blind)</button>
+                <button type="button" role="radio" aria-checked="false" data-cvd="deuteranomaly">Deuteranomaly (green-weak)</button>
+                <button type="button" role="radio" aria-checked="false" data-cvd="protanopia">Protanopia (red-blind)</button>
+                <button type="button" role="radio" aria-checked="false" data-cvd="protanomaly">Protanomaly (red-weak)</button>
+                <button type="button" role="radio" aria-checked="false" data-cvd="tritanopia">Tritanopia (blue-yellow)</button>
+                <button type="button" role="radio" aria-checked="false" data-cvd="greyscale">Greyscale (print)</button>
+              </div>
+
+              <div id="pbCvdStage" class="pb-cvd-grid">
+                <div class="pb-plot-white">
+                  <p class="pb-mini-head">Red and green (fails under CVD)</p>
+                  <svg class="pb-cvd-target" viewBox="0 0 280 124" role="img" aria-label="Red and green comparison showing bad in red and good in green">
+                    <rect x="24" y="54" width="96" height="46" rx="4" fill="#d62728"/>
+                    <rect x="160" y="24" width="96" height="76" rx="4" fill="#2ca02c"/>
+                    <line x1="14" y1="100" x2="266" y2="100" stroke="#757c94" stroke-width="1.5"/>
+                    <text x="72" y="46" text-anchor="middle" fill="#1c2240" font-size="13" font-weight="700">Bad · 42%</text>
+                    <text x="208" y="16" text-anchor="middle" fill="#1c2240" font-size="13" font-weight="700">Good · 74%</text>
+                    <text x="72" y="118" text-anchor="middle" fill="#4d5369" font-size="12">#D62728</text>
+                    <text x="208" y="118" text-anchor="middle" fill="#4d5369" font-size="12">#2CA02C</text>
+                  </svg>
+                </div>
+                <div class="pb-plot-white">
+                  <p class="pb-mini-head">A safer pair (Okabe-Ito Blue &amp; Vermilion + pattern)</p>
+                  <svg class="pb-cvd-target" viewBox="0 0 280 124" role="img" aria-label="Accessible comparison using vermilion with diagonal hatch for bad and Okabe-Ito blue for good">
+                    <defs>
+                      <pattern id="pbHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                        <line x1="0" y1="0" x2="0" y2="8" stroke="#ffffff" stroke-width="2" opacity="0.5"/>
+                      </pattern>
+                    </defs>
+                    <rect x="24" y="54" width="96" height="46" rx="4" fill="#D55E00"/>
+                    <rect x="24" y="54" width="96" height="46" rx="4" fill="url(#pbHatch)"/>
+                    <rect x="160" y="24" width="96" height="76" rx="4" fill="#0072B2"/>
+                    <line x1="14" y1="100" x2="266" y2="100" stroke="#757c94" stroke-width="1.5"/>
+                    <text x="72" y="46" text-anchor="middle" fill="#1c2240" font-size="13" font-weight="700">▼ Bad · 42%</text>
+                    <text x="208" y="16" text-anchor="middle" fill="#1c2240" font-size="13" font-weight="700">▲ Good · 74%</text>
+                    <text x="72" y="118" text-anchor="middle" fill="#4d5369" font-size="12">#D55E00</text>
+                    <text x="208" y="118" text-anchor="middle" fill="#4d5369" font-size="12">#0072B2</text>
+                  </svg>
+                </div>
+              </div>
+              <p id="pbCvdNote" class="pb-lab-readout" aria-live="polite">Typical trichromatic vision. Switch modes to audit how hues separate — screen simulation is a chart-design audit, not a clinical test.</p>
+
+              <!-- Custom Hex Pair Checker -->
+              <div class="pb-hex-tool">
+                <p class="pb-mini-head">Test your own two colours (live WCAG 2.2 contrast + Machado CVD &Delta;E)</p>
+                <div class="pb-hex-controls">
+                  <div class="pb-hex-input">
+                    <label for="pbHex1Text">Colour 1</label>
+                    <div>
+                      <input type="color" id="pbHex1Picker" value="#b03060" aria-label="Pick colour 1">
+                      <input type="text" id="pbHex1Text" value="#B03060" maxlength="7" spellcheck="false" autocomplete="off">
+                    </div>
+                  </div>
+                  <div class="pb-hex-input">
+                    <label for="pbHex2Text">Colour 2</label>
+                    <div>
+                      <input type="color" id="pbHex2Picker" value="#b8bece" aria-label="Pick colour 2">
+                      <input type="text" id="pbHex2Text" value="#B8BECE" maxlength="7" spellcheck="false" autocomplete="off">
+                    </div>
+                  </div>
+                  <div class="pb-hex-surf">
+                    <span id="pbSurfLbl">Background</span>
+                    <div id="pbSurfGroup" class="pb-seg-light pb-seg-compact" role="radiogroup" aria-labelledby="pbSurfLbl">
+                      <button type="button" role="radio" aria-checked="true" data-surf="#ffffff" class="on">White</button>
+                      <button type="button" role="radio" aria-checked="false" data-surf="#f7f4ec">Cream</button>
+                      <button type="button" role="radio" aria-checked="false" data-surf="#1c2240">Navy</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="pbHexResults" class="pb-hex-results" aria-live="polite"></div>
+              </div>
+
+              <!-- Multi-format palettes -->
+              <div class="pb-palettes-head">
+                <p class="pb-mini-head">Ready-to-copy accessible palettes (tap any swatch or copy the whole set)</p>
+                <div id="pbPalFmtGroup" class="pb-seg-light pb-seg-compact" role="radiogroup" aria-label="Palette copy format">
+                  <button type="button" role="radio" aria-checked="true" data-fmt="hex" class="on">Hex</button>
+                  <button type="button" role="radio" aria-checked="false" data-fmt="css">CSS</button>
+                  <button type="button" role="radio" aria-checked="false" data-fmt="r">R</button>
+                  <button type="button" role="radio" aria-checked="false" data-fmt="py">Python</button>
+                </div>
+              </div>
+              <div id="pbPalettesWrap" class="pb-palettes-wrap"></div>
+            </div>
+
+            <details class="pb-evidence">
+              <summary>Why this works (the evidence)</summary>
+              <div>
+                <p><strong>Why dual-surface tokens matter:</strong> On a warm cream card (<code>#F7F4EC</code>), bright brand pink (<code>#F49AB8</code>, 1.88:1) and pale grey (<code>#BBC0D0</code>, 1.65:1) fail WCAG 2.2 SC 1.4.11's 3.0:1 graphical contrast floor, and paired together collapse in greyscale (1.14:1 contrast, &Delta;E = 4.3). Separating dark-UI pink from deeper light-card rose tokens (<code>#D65A88</code> at 3.37:1 on cream and 4.20:1 vs navy; <code>#B03060</code> at 5.56:1 on cream) keeps the same brand identity accessible everywhere.</p>
+                <p><strong>Okabe-Ito &amp; UK Gov Analysis Function:</strong> Okabe and Ito's (2002/2008) palette holds &Delta;E &ge; 16 across Protanopia, Deuteranopia and Tritanopia, though Yellow, Orange and Sky need dark borders or direct labels on white backgrounds. The UK Government Analysis Function's February 2026 categorical palette clears 3.0:1 against pure white for every hue and every adjacent pair.</p>
+              </div>
+            </details>
+          </article>
+        </section>
+
+        <!-- ==================== FOLDER 03 ==================== -->
+        <section id="folder-03" class="pb-folder" aria-labelledby="h-folder-03">
+          <div class="pb-folder-head">
+            <span class="pb-folder-num">03</span>
+            <div>
+              <h2 id="h-folder-03">Land it with people</h2>
+              <p class="pb-folder-sub">Where most analysis dies.</p>
+            </div>
+          </div>
+
+          <!-- 3.1 Insight titles -->
+          <article id="3-1-insight-titles" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-how">How-to · Interactive</span>
+                <h3>3.1 Write titles that say so what</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="3-1-insight-titles" aria-label="Copy link to section 3.1">#</button>
+            </div>
+            <p class="pb-leadline">A topic title says where to look. An insight title says what to think.</p>
+
+            <div class="pb-lab pb-lab-dark">
+              <div class="pb-lab-bar">
+                <p class="pb-lab-eyebrow">Tap each slide title to rewrite it</p>
+                <button type="button" id="pbTitleOrderBtn" class="pb-chip" aria-pressed="false">Read titles in order</button>
+              </div>
+              <div id="pbTitleList" class="pb-title-list">
+                <button type="button" class="pb-title-row" data-flip="0" aria-pressed="false">
+                  <span class="pb-tbadge">Topic title</span>
+                  <strong class="pb-ttext">Customer churn by tenure</strong>
+                  <em class="pb-tact">Make it say so what →</em>
+                </button>
+                <button type="button" class="pb-title-row" data-flip="1" aria-pressed="false">
+                  <span class="pb-tbadge">Topic title</span>
+                  <strong class="pb-ttext">Revenue by channel</strong>
+                  <em class="pb-tact">Make it say so what →</em>
+                </button>
+                <button type="button" class="pb-title-row" data-flip="2" aria-pressed="false">
+                  <span class="pb-tbadge">Topic title</span>
+                  <strong class="pb-ttext">Satisfaction trend</strong>
+                  <em class="pb-tact">Make it say so what →</em>
+                </button>
+              </div>
+              <div id="pbTitleStoryBox" class="pb-story-box" hidden></div>
+            </div>
+
+            <p class="pb-prose">Read only your slide titles, in order. They should tell the whole story on their own.</p>
+          </article>
+
+          <!-- 3.2 Problem to action -->
+          <article id="3-2-narrative-order" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-exp">Explanation</span>
+                <h3>3.2 Problem, evidence, implication, decision, action</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="3-2-narrative-order" aria-label="Copy link to section 3.2">#</button>
+            </div>
+            <p class="pb-leadline">Lead with the answer, then give the reasoning.</p>
+            <ol class="pb-steps5">
+              <li><b>1</b><span>Problem</span></li>
+              <li><b>2</b><span>Evidence</span></li>
+              <li><b>3</b><span>Implication</span></li>
+              <li><b>4</b><span>Decision</span></li>
+              <li><b>5</b><span>Action</span></li>
+            </ol>
+            <p class="pb-prose">Senior people can always ask for more detail. They cannot get back the five minutes you spent building to a reveal.</p>
+
+            <details class="pb-evidence">
+              <summary>Why this works (the evidence)</summary>
+              <div>
+                <p><strong>Pyramid Principle &amp; BLUF:</strong> Barbara Minto's Pyramid Principle (and its SCQA opener: Situation, Complication, Question, Answer) alongside military Bottom Line Up Front (BLUF) reverses how you work: analyse bottom-up from data to conclusion, but communicate top-down from conclusion to evidence. One practical exception: in early co-design workshops where a room needs to build shared ownership, walking through trade-offs collaboratively works better than announcing a finished verdict.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- 3.3 Presenting under pressure -->
+          <article id="3-3-presenting-under-pressure" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-how">How-to</span>
+                <h3>3.3 Presenting under pressure</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="3-3-presenting-under-pressure" aria-label="Copy link to section 3.3">#</button>
+            </div>
+            <p class="pb-leadline">Know your one sentence.</p>
+            <ul class="pb-rules">
+              <li><strong>Cut to 30 seconds:</strong> What would you say? Say that first.</li>
+              <li><strong>Backup in the appendix:</strong> Not in your head.</li>
+              <li><strong>Pause after the key number:</strong> Silence reads as confidence.</li>
+              <li><strong>"I will find out by Thursday":</strong> A perfectly good answer. Then do it.</li>
+            </ul>
+          </article>
+
+          <!-- 3.4 Handling the sceptic -->
+          <article id="3-4-handling-the-sceptic" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-how">How-to</span>
+                <h3>3.4 Handling the sceptic</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="3-4-handling-the-sceptic" aria-label="Copy link to section 3.4">#</button>
+            </div>
+            <p class="pb-leadline">Challenge is a gift, even when it does not feel like one.</p>
+            <p class="pb-prose">Work out who is likely to object, and why, before you walk in. Sometimes the objection is about the data. Often it is about what the finding means for their budget or their team.</p>
+            <ul class="pb-rules">
+              <li><strong>Name the limit:</strong> Say it before they do.</li>
+              <li><strong>Ask what would change their mind:</strong> If the answer is "nothing", it is not a data conversation.</li>
+              <li><strong>Agree definitions early:</strong> Sources and definitions, ahead of the meeting.</li>
+            </ul>
+            <p class="pb-prose pb-subnote">Explore how incentives shape whether good insight gets used in my <a href="/evidence-capacity">evidence capacity research brief ↗</a> and <a href="/speaking">speaking topics ↗</a>.</p>
+
+            <details class="pb-evidence">
+              <summary>Why this works (the evidence)</summary>
+              <div>
+                <p><strong>Motivated numeracy:</strong> Kahan, Peters, Dawson and Slovic (<em>Behavioural Public Policy</em>, 2017) argued that strong quantitative skills do not guarantee neutral reading when data threaten a stakeholder's identity or interests, because numerate readers can scrutinise unwelcome results selectively. Later replications indicate the effect is more context-dependent than first thought — making upfront agreement on definitions and decision thresholds the most reliable safeguard.</p>
+              </div>
+            </details>
+          </article>
+
+          <!-- 3.5 When you have lost the room -->
+          <article id="3-5-lost-the-room" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-tool">How-to · Script</span>
+                <h3>3.5 When you have lost the room</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="3-5-lost-the-room" aria-label="Copy link to section 3.5">#</button>
+            </div>
+            <p class="pb-leadline">Stop, re-anchor, and go straight to the recommendation.</p>
+            <p class="pb-prose">You will see it: phones come out and questions drift. Cut the detail. You can always send the rest afterwards.</p>
+            <div class="pb-script-box">
+              <blockquote id="pbReanchorLine">"Let me step back. The decision we need today is..."</blockquote>
+              <button type="button" id="pbReanchorCopy" class="pb-chip">Copy this line</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================== FOLDER 04 ==================== -->
+        <section id="folder-04" class="pb-folder" aria-labelledby="h-folder-04">
+          <div class="pb-folder-head">
+            <span class="pb-folder-num">04</span>
+            <div>
+              <h2 id="h-folder-04">Toolkit</h2>
+              <p class="pb-folder-sub">Use it today.</p>
+            </div>
+          </div>
+
+          <!-- 4.1 Pre-flight checklist -->
+          <article id="preflight-checklist" class="pb-card pb-checklist-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-tool">Tool · Exportable</span>
+                <h3>4.1 Pre-flight checklist</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="preflight-checklist" aria-label="Copy link to section 4.1">#</button>
+            </div>
+            <p class="pb-leadline">Run this before anything leaves your hands.</p>
+
+            <div class="pb-chk-top">
+              <strong id="pbCheckCount" class="pb-chk-count">0 of 12 checked</strong>
+              <span class="pb-chk-note">Your ticks are saved in this browser only.</span>
+            </div>
+            <div class="pb-chk-track" aria-hidden="true"><div id="pbCheckFill"></div></div>
+
+            <ul id="pbCheckList" class="pb-chk-list">
+              <li><label><input type="checkbox" data-idx="0"><span><b>01</b> I can state the decision this supports in one sentence.</span></label></li>
+              <li><label><input type="checkbox" data-idx="1"><span><b>02</b> Totals reconcile to a trusted source.</span></label></li>
+              <li><label><input type="checkbox" data-idx="2"><span><b>03</b> Definitions and time periods are stated.</span></label></li>
+              <li><label><input type="checkbox" data-idx="3"><span><b>04</b> I have checked that the movement is bigger than normal noise.</span></label></li>
+              <li><label><input type="checkbox" data-idx="4"><span><b>05</b> My claim matches my evidence (association, likely driver or cause).</span></label></li>
+              <li><label><input type="checkbox" data-idx="5"><span><b>06</b> I have named the main alternative explanation.</span></label></li>
+              <li><label><input type="checkbox" data-idx="6"><span><b>07</b> Bar charts start at zero and axes are labelled with units.</span></label></li>
+              <li><label><input type="checkbox" data-idx="7"><span><b>08</b> One thing is highlighted. Everything else is quiet.</span></label></li>
+              <li><label><input type="checkbox" data-idx="8"><span><b>09</b> Every title says so what.</span></label></li>
+              <li><label><input type="checkbox" data-idx="9"><span><b>10</b> The chart works in greyscale or for a colour-blind reader.</span></label></li>
+              <li><label><input type="checkbox" data-idx="10"><span><b>11</b> I have put the recommendation and next step up front.</span></label></li>
+              <li><label><input type="checkbox" data-idx="11"><span><b>12</b> I have stated the limits of the analysis.</span></label></li>
+            </ul>
+
+            <div class="pb-chk-actions">
+              <button type="button" id="pbCheckPng" class="button">Download cheat sheet (PNG) ↓</button>
+              <button type="button" id="pbCheckWebShare" class="pb-chip" hidden>Share card ↗</button>
+              <button type="button" id="pbCheckShareUrl" class="pb-chip">Copy brief + checklist link</button>
+              <button type="button" id="pbCheckCopyMd" class="pb-chip">Copy sign-off (Markdown)</button>
+              <button type="button" id="pbCheckLiCaption" class="pb-chip">Copy LinkedIn caption</button>
+              <button type="button" id="pbCheckPrint" class="pb-chip">Print 1-page PDF</button>
+              <button type="button" id="pbCheckReset" class="pb-quiet">Reset checklist</button>
+            </div>
+          </article>
+
+          <!-- 4.2 Further reading and related tools -->
+          <article id="4-2-further-reading" class="pb-card">
+            <div class="pb-card-head">
+              <div>
+                <span class="pb-mode pb-mode-ref">Reference</span>
+                <h3>4.2 Further reading and related tools</h3>
+              </div>
+              <button type="button" class="pb-hash-btn" data-hash="4-2-further-reading" aria-label="Copy link to section 4.2">#</button>
+            </div>
+            <p class="pb-leadline">Where to go when you want the full rulebook, not my shortcuts.</p>
+
+            <div class="pb-links-two">
+              <div>
+                <p class="pb-lab-eyebrow">Standards &amp; rulebooks</p>
+                <ul class="pb-ext-list">
+                  <li><a href="https://royal-statistical-society.github.io/datavisguide/" target="_blank" rel="noopener noreferrer">Royal Statistical Society: Best Practices for Data Visualisation ↗</a><span>The most thorough free guide to chart mechanics, with code.</span></li>
+                  <li><a href="https://service-manual.ons.gov.uk/data-visualisation/guidance/principles" target="_blank" rel="noopener noreferrer">ONS Service Manual: data visualisation ↗</a><span>How the Office for National Statistics builds charts for the public.</span></li>
+                  <li><a href="https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-colours-in-charts/" target="_blank" rel="noopener noreferrer">Government Analysis Function: colours in charts ↗</a><span>Accessible palettes and contrast rules for UK public sector analysts.</span></li>
+                  <li><a href="https://www.gov.uk/government/publications/explaining-uncertainty-in-uk-intelligence-assessment/explaining-uncertainty-in-uk-intelligence-assessment" target="_blank" rel="noopener noreferrer">GOV.UK: Explaining Uncertainty in UK Intelligence Assessment ↗</a><span>The PHIA Probability Yardstick and Analytical Confidence Ratings (AnCR).</span></li>
+                  <li><a href="https://jfly.uni-koeln.de/color/" target="_blank" rel="noopener noreferrer">Okabe &amp; Ito: Color Universal Design ↗</a><span>The foundational research behind the Okabe-Ito colour-blind-safe palette.</span></li>
+                  <li><a href="https://www.nhs.uk/conditions/colour-vision-deficiency/" target="_blank" rel="noopener noreferrer">NHS: Colour vision deficiency ↗</a><span>Clinical overview and prevalence (also archived at <a href="https://www.colourblindawareness.org/colour-blindness/" target="_blank" rel="noopener noreferrer">Colour Blind Awareness</a>).</span></li>
+                </ul>
+              </div>
+              <div>
+                <p class="pb-lab-eyebrow">Free tools &amp; research on this site</p>
+                <ul class="pb-ext-list">
+                  <li><a href="/kpi-tree">KPI Tree Workshop ↗</a><span>Build a metric tree that ends in owners, actions and Goodhart guardrails.</span></li>
+                  <li><a href="/decision-profile">Reasoning &amp; Decision-Style Diagnostic ↗</a><span>Test your reasoning, calibration and decision style under uncertainty.</span></li>
+                  <li><a href="/evidence-capacity">Organisational Evidence Capacity Brief ↗</a><span>My Teesside DBA literature review on why reporting can crowd out learning.</span></li>
+                  <li><a href="/writing">Research &amp; DeKant ↗</a><span>Academic briefs and my book on keeping human judgement indispensable.</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================== COMMON QUESTIONS (FAQ) ==================== -->
+        <section id="faq" class="pb-folder" aria-labelledby="h-faq">
+          <div class="pb-folder-head">
+            <span class="pb-folder-num">?</span>
+            <div>
+              <h2 id="h-faq">Common questions</h2>
+              <p class="pb-folder-sub">Short answers, plain English.</p>
+            </div>
+          </div>
+
+          <div class="pb-faq-grid">
+            <div class="pb-faq-item">
+              <h3>What is data visualisation?</h3>
+              <p>Data visualisation is showing data as charts, maps or tables so people can see a pattern and act on it. A good one answers a specific question, uses the simplest chart that fits and highlights the one thing that matters.</p>
+            </div>
+            <div class="pb-faq-item">
+              <h3>Which chart should I use to compare categories?</h3>
+              <p>Use a bar chart sorted by value. Switch to horizontal bars when labels are long, start the axis at zero, and colour one bar if the story is about one bar.</p>
+            </div>
+            <div class="pb-faq-item">
+              <h3>Which chart is best for change over time?</h3>
+              <p>A line chart, when the order of time matters and you have more than a handful of points. Label the line directly. With five points or fewer, columns are fine.</p>
+            </div>
+            <div class="pb-faq-item">
+              <h3>Should a bar chart always start at zero?</h3>
+              <p>Yes. A bar's length is the value, so cutting the axis makes small differences look large. Line charts can start elsewhere if you label the axis clearly.</p>
+            </div>
+            <div class="pb-faq-item">
+              <h3>Which colours are safe for colour-blind readers?</h3>
+              <p>Never rely on red against green alone. The Okabe-Ito set (orange #E69F00, sky blue #56B4E9, green #009E73, yellow #F0E442, blue #0072B2, vermilion #D55E00, purple #CC79A7) stays distinguishable for the common types of colour blindness, and the UK Government Analysis Function categorical palette adds WCAG 1.4.11 contrast on white backgrounds. Check your chart in greyscale too.</p>
+            </div>
+            <div class="pb-faq-item">
+              <h3>How do you tell signal from noise in a KPI?</h3>
+              <p>Plot at least 20 periods in time order and calculate Wheeler Process Behaviour Chart (XmR) limits using the mean plus or minus 2.66 times the average consecutive moving range. Treat moves inside those limits as routine noise, and investigate points outside the limits or runs of eight consecutive periods on one side of the mean.</p>
+            </div>
+            <div class="pb-faq-item">
+              <h3>How should you communicate uncertainty in a business chart?</h3>
+              <p>Give a numeric range rather than a false point estimate, separate probability from evidence confidence using a shared scale such as the UK PHIA Probability Yardstick, and state what evidence would change your mind. Empirical research shows transparent numeric uncertainty preserves credibility far better than vague verbal hedging.</p>
+            </div>
+            <div class="pb-faq-item">
+              <h3>Is the Data Playbook free?</h3>
+              <p>Yes. No sign-up, no email gate, and nothing is sent to a server. Use and share it with credit. Practical guidance, not peer-reviewed research.</p>
+            </div>
+          </div>
+          <p class="pb-prose pb-subnote pb-mt">Spotted an error or want a topic covered? <a href="/contact">Tell me ↗</a></p>
+        </section>
+
+      </div>
+    </div>
+
+    <div id="pbToast" class="pb-toast" role="status" aria-live="polite" hidden></div>
+    <canvas id="pbCanvas" width="1080" height="1350" hidden aria-hidden="true"></canvas>
+
+    <section class="contact-band wrap">
+      <div>
+        <p class="eyebrow">Work together</p>
+        <h2>Working on something tricky?</h2>
+        <p>I speak and advise on turning customer research and analytics into commercial decisions people actually act on. See my <a href="/speaking">speaking topics</a> or get in touch.</p>
+      </div>
+      <a class="button" href="/contact">Get in touch <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer sticker-footer">
+    <div class="wrap">
+      <div class="footer-stage">
+        <div class="footer-portrait">
+          <span class="speech-bubble">Any questions?</span>
+          <img src="phil-sticker.webp" alt="" width="710" height="950" loading="lazy">
+        </div>
+        <nav class="footer-menu" aria-label="Footer navigation">
+          <a href="/work"><span>01</span>My work</a>
+          <a href="/about"><span>02</span>About</a>
+          <a href="/speaking"><span>03</span>Speaking &amp; media</a>
+          <a href="/writing"><span>04</span>Research</a>
+          <a href="/playbook" aria-current="page"><span>05</span>Data Playbook</a>
+          <a href="/contact"><span>06</span>Get in touch ↗</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Phil Pegram. Views my own, not my employer's.</p>
+        <div>
+          <a href="https://www.linkedin.com/in/philpegram" rel="me">LinkedIn ↗</a>
+          <a href="/speaking#organisers">Bio &amp; headshot</a>
+          <a href="/contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
