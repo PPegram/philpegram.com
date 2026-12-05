@@ -7,3 +7,16 @@
 .panel-figure{margin:2.5rem auto}
 .panel-figure img{display:block;width:100%;height:auto;border-radius:16px}
 .panel-figure figcaption{margin-top:.6rem}
+/* Homepage hero: above-the-fold desktop framing */
+@media(min-width:761px){
+  .page-index .home-hero{padding-top:4px;padding-bottom:72px}
+  .page-index .hero-heading .eyebrow{margin-bottom:10px}
+  .page-index .hero-heading h1{font-size:clamp(3.6rem,min(11.5vw,14.5vh),11rem);line-height:.88}
+  .page-index .hero-grid{margin-top:-28px}
+  .page-index .hero-photo{height:clamp(410px,50vh,540px);margin-bottom:36px}
+  .page-index .hero-photo .hero-objects{width:clamp(310px,36vh,420px)}
+  .page-index .hero-photo .head-sticker{width:clamp(220px,26vh,300px);top:clamp(125px,15vh,165px)}
+  .page-index .photo-stamp{top:clamp(200px,24vh,265px)}
+  .page-index .latest-sticker{top:clamp(225px,27vh,295px)}
+  .page-index .book-sticker{top:clamp(295px,35vh,370px)}
+}
