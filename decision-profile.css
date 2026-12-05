@@ -1,5 +1,9 @@
 [hidden]{display:none!important}
 .dp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.page-decision-profile .page-intro{padding-block:clamp(28px,4vw,48px) clamp(20px,3vw,32px)}
+.page-decision-profile .page-intro .eyebrow{font-size:clamp(.78rem,1.2vw,.92rem);margin-bottom:8px}
+.page-decision-profile .page-intro h1{font-size:clamp(2.1rem,5vw,3.6rem);margin-bottom:10px}
+.page-decision-profile .page-intro .lead{font-size:clamp(.96rem,1.35vw,1.1rem);margin-top:0}
 .dp-app{max-width:980px;padding-bottom:64px;--tile:#262d52;--tile2:#303863;--ok:#4ade80;--blue:#60a5fa;--amber:#fb923c;--trap:#f43f5e}
 .dp-app button,.dp-banner button{border:0;font:inherit;cursor:pointer}
 .dp-app button:focus-visible,.dp-app summary:focus-visible,.dp-app a:focus-visible,.dp-banner button:focus-visible,#dpName:focus-visible,#dpShare:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
