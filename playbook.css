@@ -397,7 +397,8 @@ html {
 @media (max-width: 1080px) {
   .pb-mob-bar { display: block; }
   html { scroll-padding-top: calc(var(--pb-header-h, 76px) + 64px); }
-  .pb-shell { grid-template-columns: 1fr; padding-top: 16px; }
+  /* minmax(0, 1fr), as on desktop: the column may be narrower than its widest table, which then scrolls in its own box. */
+  .pb-shell { grid-template-columns: minmax(0, 1fr); padding-top: 16px; }
   .pb-rail { display: none; }
 }
 @media (max-width: 780px) {

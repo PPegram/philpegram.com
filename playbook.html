@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style data-shared="transitions">@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}}</style>
   <title>Data Playbook: free data visualisation guide | Phil Pegram</title>
   <meta name="description" content="Free UK data visualisation &amp; analytics guide by Phil Pegram: interactive chart chooser, colour-blind palette tester, XmR signal lab &amp; 12-point checklist.">
   <link rel="canonical" href="https://philpegram.com/playbook">
@@ -29,174 +30,184 @@
   <link rel="stylesheet" href="playbook-editorial.css">
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": "https://philpegram.com/#phil-pegram",
-        "name": "Phil Pegram",
-        "url": "https://philpegram.com/about",
-        "jobTitle": "Head of Insights, Analytics and Market Research",
-        "sameAs": [
-          "https://www.linkedin.com/in/philpegram"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://philpegram.com/#website",
-        "url": "https://philpegram.com/",
-        "name": "Phil Pegram",
-        "publisher": {
-          "@id": "https://philpegram.com/#phil-pegram"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://philpegram.com/playbook#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://philpegram.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Data Playbook",
-            "item": "https://philpegram.com/playbook"
-          }
-        ]
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://philpegram.com/playbook",
-        "url": "https://philpegram.com/playbook",
-        "name": "Data Playbook: free data visualisation guide | Phil Pegram",
-        "isPartOf": {
-          "@id": "https://philpegram.com/#website"
-        },
-        "breadcrumb": {
-          "@id": "https://philpegram.com/playbook#breadcrumb"
-        },
-        "mainEntity": {
-          "@id": "https://philpegram.com/playbook#guide"
-        }
-      },
-      {
-        "@type": ["Article", "TechArticle"],
-        "@id": "https://philpegram.com/playbook#guide",
-        "headline": "The Data Playbook",
-        "description": "Free UK data visualisation and analytics guide covering decision-first framing, Wheeler XmR signal-versus-noise charts, accessible palettes, executive structure and a 12-point pre-flight checklist.",
-        "author": {
-          "@id": "https://philpegram.com/#phil-pegram"
-        },
-        "publisher": {
-          "@id": "https://philpegram.com/#phil-pegram"
-        },
-        "datePublished": "2026-01-15T09:00:00+00:00",
-        "dateModified": "2026-12-05T09:00:00+00:00",
-        "inLanguage": "en-GB",
-        "isAccessibleForFree": true,
-        "proficiencyLevel": "Beginner to Practitioner",
-        "image": "https://philpegram.com/playbook-og.png",
-        "mainEntityOfPage": {
-          "@id": "https://philpegram.com/playbook"
-        }
-      },
-      {
-        "@type": "WebApplication",
-        "@id": "https://philpegram.com/playbook#toolkit",
-        "name": "Data Playbook Interactive Toolkit (Decision Builder, Chart Picker, CVD Colour Checker & Pre-Flight Checklist)",
-        "url": "https://philpegram.com/playbook",
-        "description": "Zero-backend client-side practitioner tools for decision framing, Wheeler XmR signal-versus-noise testing, UK PHIA probability statements, chart selection, colour-vision deficiency simulation and pre-flight sign-off.",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Any (web browser)",
-        "isAccessibleForFree": true,
-        "inLanguage": "en-GB",
-        "creator": {
-          "@id": "https://philpegram.com/#phil-pegram"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "GBP"
-        },
-        "image": "https://philpegram.com/playbook-og.png"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://philpegram.com/playbook#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is data visualisation?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Data visualisation is showing data as charts, maps or tables so people can see a pattern and act on it. A good one answers a specific question, uses the simplest chart that fits and highlights the one thing that matters."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which chart should I use to compare categories?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Use a bar chart sorted by value. Switch to horizontal bars when labels are long, start the axis at zero, and colour one bar if the story is about one bar."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which chart is best for change over time?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A line chart, when the order of time matters and you have more than a handful of points. Label the line directly. With five points or fewer, columns are fine."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Should a bar chart always start at zero?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. A bar's length is the value, so cutting the axis makes small differences look large. Line charts can start elsewhere if you label the axis clearly."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which colours are safe for colour-blind readers?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Never rely on red against green alone. The Okabe-Ito set (orange #E69F00, sky blue #56B4E9, green #009E73, yellow #F0E442, blue #0072B2, vermilion #D55E00, purple #CC79A7) stays distinguishable for the common types of colour blindness, and the UK Government Analysis Function categorical palette adds WCAG 1.4.11 contrast on white backgrounds. Check your chart in greyscale too."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do you tell signal from noise in a KPI?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Plot at least 20 periods in time order and calculate Wheeler Process Behaviour Chart (XmR) limits using the mean plus or minus 2.66 times the average consecutive moving range. Treat moves inside those limits as routine noise, and investigate points outside the limits or runs of eight consecutive periods on one side of the mean."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How should you communicate uncertainty in a business chart?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Give a numeric range rather than a false point estimate, separate probability from evidence confidence using a shared scale such as the UK PHIA Probability Yardstick, and state what evidence would change your mind. Empirical research shows transparent numeric uncertainty preserves credibility far better than vague verbal hedging."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is the Data Playbook free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. No sign-up, no email gate, and nothing is sent to a server. Use and share it with credit. Practical guidance, not peer-reviewed research."
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://philpegram.com/#phil-pegram",
+      "name": "Phil Pegram",
+      "url": "https://philpegram.com/about",
+      "jobTitle": "Head of Insights, Analytics and Market Research",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q141819706",
+        "http://www.wikidata.org/entity/Q141819706",
+        "https://www.linkedin.com/in/philpegram",
+        "https://orcid.org/0009-0005-1296-2359",
+        "https://research.tees.ac.uk/en/persons/philip-pegram/",
+        "https://www.amazon.com/author/philpegram",
+        "https://mosaiccic.com/phil-pegram.html"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://philpegram.com/#website",
+      "url": "https://philpegram.com/",
+      "name": "Phil Pegram",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@id": "https://philpegram.com/#phil-pegram"
       }
-    ]
-  }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://philpegram.com/playbook#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://philpegram.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Data Playbook",
+          "item": "https://philpegram.com/playbook"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://philpegram.com/playbook",
+      "url": "https://philpegram.com/playbook",
+      "name": "Data Playbook: free data visualisation guide | Phil Pegram",
+      "isPartOf": {
+        "@id": "https://philpegram.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://philpegram.com/playbook#breadcrumb"
+      },
+      "mainEntity": {
+        "@id": "https://philpegram.com/playbook#guide"
+      }
+    },
+    {
+      "@type": [
+        "Article",
+        "TechArticle"
+      ],
+      "@id": "https://philpegram.com/playbook#guide",
+      "headline": "The Data Playbook",
+      "description": "Free UK data visualisation and analytics guide covering decision-first framing, Wheeler XmR signal-versus-noise charts, accessible palettes, executive structure and a 12-point pre-flight checklist.",
+      "author": {
+        "@id": "https://philpegram.com/#phil-pegram"
+      },
+      "publisher": {
+        "@id": "https://philpegram.com/#phil-pegram"
+      },
+      "datePublished": "2026-01-15T09:00:00+00:00",
+      "dateModified": "2026-12-05T09:00:00+00:00",
+      "inLanguage": "en-GB",
+      "isAccessibleForFree": true,
+      "proficiencyLevel": "Beginner to Practitioner",
+      "image": "https://philpegram.com/playbook-og.png",
+      "mainEntityOfPage": {
+        "@id": "https://philpegram.com/playbook"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://philpegram.com/playbook#toolkit",
+      "name": "Data Playbook Interactive Toolkit (Decision Builder, Chart Picker, CVD Colour Checker & Pre-Flight Checklist)",
+      "url": "https://philpegram.com/playbook",
+      "description": "Zero-backend client-side practitioner tools for decision framing, Wheeler XmR signal-versus-noise testing, UK PHIA probability statements, chart selection, colour-vision deficiency simulation and pre-flight sign-off.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any (web browser)",
+      "isAccessibleForFree": true,
+      "inLanguage": "en-GB",
+      "creator": {
+        "@id": "https://philpegram.com/#phil-pegram"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP"
+      },
+      "image": "https://philpegram.com/playbook-og.png"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://philpegram.com/playbook#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is data visualisation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Data visualisation is showing data as charts, maps or tables so people can see a pattern and act on it. A good one answers a specific question, uses the simplest chart that fits and highlights the one thing that matters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which chart should I use to compare categories?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a bar chart sorted by value. Switch to horizontal bars when labels are long, start the axis at zero, and colour one bar if the story is about one bar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which chart is best for change over time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A line chart, when the order of time matters and you have more than a handful of points. Label the line directly. With five points or fewer, columns are fine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should a bar chart always start at zero?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A bar's length is the value, so cutting the axis makes small differences look large. Line charts can start elsewhere if you label the axis clearly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which colours are safe for colour-blind readers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never rely on red against green alone. The Okabe-Ito set (orange #E69F00, sky blue #56B4E9, green #009E73, yellow #F0E442, blue #0072B2, vermilion #D55E00, purple #CC79A7) stays distinguishable for the common types of colour blindness, and the UK Government Analysis Function categorical palette adds WCAG 1.4.11 contrast on white backgrounds. Check your chart in greyscale too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you tell signal from noise in a KPI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Plot at least 20 periods in time order and calculate Wheeler Process Behaviour Chart (XmR) limits using the mean plus or minus 2.66 times the average consecutive moving range. Treat moves inside those limits as routine noise, and investigate points outside the limits or runs of eight consecutive periods on one side of the mean."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should you communicate uncertainty in a business chart?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Give a numeric range rather than a false point estimate, separate probability from evidence confidence using a shared scale such as the UK PHIA Probability Yardstick, and state what evidence would change your mind. Empirical research shows transparent numeric uncertainty preserves credibility far better than vague verbal hedging."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Data Playbook free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. No sign-up, no email gate, and nothing is sent to a server. Use and share it with credit. Practical guidance, not peer-reviewed research."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 
   <script src="site.js" defer></script>
@@ -232,10 +243,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="/" class="brand" aria-label="Phil Pegram home">
-        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path d="M8 31V9h11a7 7 0 0 1 0 14H8M22 31V18h7a5 5 0 0 1 0 10h-7" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
-        </svg>
-        <span>Phil Pegram</span>
+        <svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true" focusable="false"><rect x="8.6" y="5" width="6" height="30" fill="currentColor"/><circle cx="20" cy="16.4" r="8.4" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="20" cy="16.4" r="2.5" fill="#f49ab8"/></svg>
       </a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu <span aria-hidden="true">+</span></button>
       <nav id="main-nav" aria-label="Main navigation">
@@ -243,7 +251,8 @@
         <a href="/about">About</a>
         <a href="/speaking">Speaking</a>
         <a href="/writing">Research</a>
-        <a href="/playbook" aria-current="page">Playbook</a>
+        <a href="/books">Books</a>
+        <a href="/tools" aria-current="true">Tools</a>
         <a class="nav-contact" href="/contact">Get in touch ↗</a>
       </nav>
     </div>
@@ -1369,21 +1378,23 @@
       <div class="footer-stage">
         <div class="footer-portrait">
           <span class="speech-bubble">Any questions?</span>
-          <img src="phil-sticker.webp" alt="" width="710" height="950" loading="lazy">
+          <img src="phil-sticker.webp" alt="" width="697" height="945" loading="lazy">
         </div>
         <nav class="footer-menu" aria-label="Footer navigation">
           <a href="/work"><span>01</span>My work</a>
           <a href="/about"><span>02</span>About</a>
           <a href="/speaking"><span>03</span>Speaking &amp; media</a>
           <a href="/writing"><span>04</span>Research</a>
-          <a href="/playbook" aria-current="page"><span>05</span>Data Playbook</a>
-          <a href="/contact"><span>06</span>Get in touch ↗</a>
+          <a href="/books"><span>05</span>Books</a>
+          <a href="/tools" aria-current="true"><span>06</span>Free tools</a>
+          <a href="/contact"><span>07</span>Get in touch ↗</a>
         </nav>
       </div>
       <div class="footer-bottom">
-        <p>© 2026 Phil Pegram. Views my own, not my employer's.</p>
+        <p>© 2027 Phil Pegram. Views my own, not my employer's.</p>
         <div>
           <a href="https://www.linkedin.com/in/philpegram" rel="me">LinkedIn ↗</a>
+          <a href="/playbook">Data Playbook</a>
           <a href="/speaking#organisers">Bio &amp; headshot</a>
           <a href="/contact">Contact</a>
         </div>
