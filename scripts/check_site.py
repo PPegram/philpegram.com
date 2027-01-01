@@ -190,14 +190,26 @@ for rid, found in sorted(records.items()):
         if len(values) > 1:
             errors.append(f"{rid}: '{key}' differs between pages {sorted(values.values())}")
 
-# The book page and the book record must agree about whether the book is on sale.
+# The book page and the book record must agree about the edition on sale.
 gt_page = ROOT / "ground-truth.html"
-if gt_page.exists() and "Not on sale yet" in gt_page.read_text(encoding="utf-8"):
-    for rid, found in records.items():
-        if "#ground-truth" in rid:
+if gt_page.exists():
+    gt_html = gt_page.read_text(encoding="utf-8")
+    # The ISBN has to be in the text a reader sees, not only in the structured data.
+    gt_digits = re.sub(r"[-\s]", "", re.sub(r"<script\b.*?</script>", "", gt_html, flags=re.S))
+    for rid, found in sorted(records.items()):
+        if "#ground-truth" not in rid:
+            continue
+        if "Not on sale yet" in gt_html:
             for key in ("isbn", "offers", "datePublished", "numberOfPages"):
                 if any(key in node for _, node in found):
                     errors.append(f"{rid}: has '{key}' while ground-truth.html says 'Not on sale yet'")
+            continue
+        for isbn in sorted({node["isbn"] for _, node in found if node.get("isbn")}):
+            if isbn not in gt_digits:
+                errors.append(f"{rid}: ISBN {isbn} is not shown on ground-truth.html")
+        for url in sorted({node["url"] for _, node in found if isinstance(node.get("url"), str)}):
+            if not url.startswith(SITE) and f'href="{url}"' not in gt_html:
+                errors.append(f"{rid}: retailer link {url} is not on ground-truth.html")
 
 sync = ROOT / "scripts" / "sync_site.py"
 if sync.exists():

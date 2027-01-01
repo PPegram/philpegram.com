@@ -4,7 +4,7 @@
     "scripts/sync_site.py copies these records into the pages, so a fact is only ever edited here.",
     "'everywhere': records refreshed on any page that already has them.",
     "'pages': the pages that include a full record, and which records. Other pages keep a short pointer (name and URL).",
-    "When Ground Truth goes on sale, add 'isbn', 'datePublished' and the retailer 'url' to the paperback under workExample."
+    "A new edition of a book goes under that book's workExample, with its 'isbn', 'datePublished', 'numberOfPages' and the retailer 'url'."
   ],
   "everywhere": [
     "https://philpegram.com/#website"
@@ -234,10 +234,14 @@
           "name": "Ground Truth (paperback)",
           "bookFormat": "https://schema.org/Paperback",
           "bookEdition": "First UK trade edition",
+          "isbn": "9798159585561",
+          "datePublished": "2027-01-01",
+          "numberOfPages": 400,
           "inLanguage": "en-GB",
           "author": {
             "@id": "https://philpegram.com/#phil-pegram"
-          }
+          },
+          "url": "https://www.amazon.co.uk/dp/B0HYNMZH6D"
         }
       ]
     },

@@ -32,14 +32,16 @@ To use an icon in a page, write `<svg class="icon" width="40" height="40" aria-h
 
 A new page needs an empty `<header class="site-header"></header>` and `<footer class="footer sticker-footer"></footer>`. The script fills both. Add the page to `SECTION` in the script so the right header link is marked, then to `sitemap.xml` and `llms.txt`.
 
-### When Ground Truth goes on sale
+### Adding an edition or a retailer for a book
 
-1. In `scripts/entities.json`, add `isbn`, `datePublished`, `numberOfPages` and the retailer `url` to the `#ground-truth-paperback` record.
-2. In `ground-truth.html`, replace the 'Not on sale yet' row with the retailer link, and add a buy button to the book bands in `ground-truth.html`, `books.html` and `index.html`.
-3. Update the Ground Truth entry in `llms.txt`.
+Ground Truth went on sale as a paperback on Amazon UK on 1 January 2027. For another edition or retailer:
+
+1. In `scripts/entities.json`, add the edition under the book's `workExample` with its `isbn`, `datePublished`, `numberOfPages` and the retailer `url`.
+2. Add the buy link to the book bands in `ground-truth.html`, `books.html` and `index.html`, and to the 'Where to buy' row in `ground-truth.html`.
+3. Update the book's entry in `llms.txt`.
 4. Run `python3 scripts/sync_site.py`.
 
-The checks fail if the page still says 'Not on sale yet' while the record has an ISBN, so the two cannot disagree.
+The checks fail if `ground-truth.html` does not show the ISBN in the Ground Truth record or link to its retailer `url`, so the page and the record cannot disagree.
 
 ## Preview locally
 
