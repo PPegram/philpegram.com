@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style data-shared="transitions">@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}}</style>
 
   <title>About Phil Pegram | Insight Leader & Pracademic</title>
   <meta name="description" content="Phil Pegram: TalkTalk insight and analytics leader, 2026 Insight250 winner, British Army veteran and Teesside DBA researcher working between business and academia.">
@@ -12,7 +13,10 @@
   <meta property="og:title" content="About Phil Pegram | Insight Leader & Pracademic">
   <meta property="og:description" content="Phil Pegram: TalkTalk insight and analytics leader, 2026 Insight250 winner, British Army veteran and Teesside DBA researcher working between business and academia.">
   <meta property="og:url" content="https://philpegram.com/about">
-  <meta property="og:image" content="https://philpegram.com/phil-pegram.jpg">
+  <meta property="og:image" content="https://philpegram.com/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Phil Pegram. Put evidence to work.">
   <meta property="og:site_name" content="Phil Pegram">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -20,9 +24,9 @@
 
   <link rel="icon" href="favicon.svg">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="brand.css">
 
  <script type="application/ld+json">
 {
@@ -32,7 +36,10 @@
       "@type": "Person",
       "@id": "https://philpegram.com/#phil-pegram",
       "name": "Phil Pegram",
-      "alternateName": ["Philip Pegram", "Philip James Pegram"],
+      "alternateName": [
+        "Philip Pegram",
+        "Philip James Pegram"
+      ],
       "givenName": "Philip",
       "familyName": "Pegram",
       "gender": "Male",
@@ -58,7 +65,7 @@
         "https://philpegram.com/phil-pegram.jpg"
       ],
       "jobTitle": "Head of Insights, Analytics and Market Research",
-      "description": "Insights, analytics and market research leader at TalkTalk, 2026 Insight250 winner, founder of MOSAIC (NW) CIC and DBA researcher at Teesside University.",
+      "description": "Insights, analytics and market research leader at TalkTalk, 2026 Insight250 winner, founder of MOSAIC (NW) CIC, DBA researcher at Teesside University and author of Ground Truth and DeKant.",
       "worksFor": {
         "@type": "Organization",
         "name": "TalkTalk",
@@ -96,8 +103,19 @@
           "sameAs": "https://www.wikidata.org/wiki/Q222595"
         }
       ],
-      "award": ["Insight250 winner, 2026"],
-      "knowsAbout": ["Market Research", "Customer Insight", "Analytics", "Evidence-Based Decision Making", "Organisational Change"],
+      "award": [
+        "Insight250 winner, 2026"
+      ],
+      "knowsAbout": [
+        "Market Research",
+        "Customer Insight",
+        "Analytics",
+        "Evidence-Based Decision Making",
+        "Organisational Change",
+        {
+          "@id": "https://philpegram.com/#decision-value-engineering"
+        }
+      ],
       "identifier": [
         {
           "@type": "PropertyValue",
@@ -157,7 +175,9 @@
       "founder": {
         "@id": "https://philpegram.com/#phil-pegram"
       },
-      "sameAs": ["https://find-and-update.company-information.service.gov.uk/company/16877457"]
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/16877457"
+      ]
     },
     {
       "@type": "WebSite",
@@ -193,7 +213,7 @@
         "@id": "https://philpegram.com/#phil-pegram"
       },
       "image": "https://philpegram.com/DeKant-Front-Cover.webp",
-      "url": "https://philpegram.com/#book",
+      "url": "https://philpegram.com/books#dekant",
       "inLanguage": "en-GB",
       "workExample": [
         {
@@ -217,10 +237,64 @@
           "url": "https://www.amazon.co.uk/dp/B0HT6PH6LN"
         }
       ]
+    },
+    {
+      "@type": "Book",
+      "@id": "https://philpegram.com/#ground-truth",
+      "name": "Ground Truth",
+      "alternativeHeadline": "Making Evidence Survive Contact in the AI Era",
+      "alternateName": "Ground Truth: Making Evidence Survive Contact in the AI Era",
+      "description": "An introduction to Decision Value Engineering. A book for people who work in data, insight and analytics on making evidence survive contact with a decision now that an AI assistant can produce the analysis. It ends with a compass of four points: mindset, skills, knowledge and foresight.",
+      "author": {
+        "@id": "https://philpegram.com/#phil-pegram"
+      },
+      "image": "https://philpegram.com/Ground-Truth-Front-Cover.webp",
+      "url": "https://philpegram.com/ground-truth",
+      "mainEntityOfPage": {
+        "@id": "https://philpegram.com/ground-truth#webpage"
+      },
+      "inLanguage": "en-GB",
+      "bookEdition": "First UK trade edition",
+      "copyrightYear": 2027,
+      "copyrightHolder": {
+        "@id": "https://philpegram.com/#phil-pegram"
+      },
+      "about": [
+        {
+          "@id": "https://philpegram.com/#decision-value-engineering"
+        },
+        "Evidence-based decision making",
+        "Analytics",
+        "Artificial intelligence"
+      ],
+      "workExample": [
+        {
+          "@type": "Book",
+          "@id": "https://philpegram.com/#ground-truth-paperback",
+          "name": "Ground Truth (paperback)",
+          "bookFormat": "https://schema.org/Paperback",
+          "bookEdition": "First UK trade edition",
+          "inLanguage": "en-GB",
+          "author": {
+            "@id": "https://philpegram.com/#phil-pegram"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://philpegram.com/#decision-value-engineering",
+      "name": "Decision Value Engineering",
+      "alternateName": "DVE",
+      "description": "Phil Pegram's name, in his book Ground Truth, for six tasks done together round one decision. He presents it as a proposal that nobody has tested as a whole.",
+      "url": "https://philpegram.com/ground-truth#dve",
+      "subjectOf": {
+        "@id": "https://philpegram.com/#ground-truth"
+      }
     }
   ]
 }
-</script>
+  </script>
   <script src="site.js" defer></script>
 </head>
 
@@ -230,22 +304,16 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="/" class="brand" aria-label="Phil Pegram home">
-        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true" data-mark="p-dot">
-          <rect x="8.6" y="5" width="6" height="30" fill="currentColor"/><circle cx="20" cy="16.4" r="8.4" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="20" cy="16.4" r="2.5" fill="#f49ab8"/>
-        </svg>
-        <span>Phil Pegram</span>
+        <svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true" focusable="false"><rect x="8.6" y="5" width="6" height="30" fill="currentColor"/><circle cx="20" cy="16.4" r="8.4" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="20" cy="16.4" r="2.5" fill="#f49ab8"/></svg>
       </a>
-
-      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">
-        Menu <span aria-hidden="true">+</span>
-      </button>
-
+      <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu <span aria-hidden="true">+</span></button>
       <nav id="main-nav" aria-label="Main navigation">
         <a href="/work">My work</a>
         <a href="/about" aria-current="page">About</a>
         <a href="/speaking">Speaking</a>
         <a href="/writing">Research</a>
-        <a href="/playbook">Playbook</a>
+        <a href="/books">Books</a>
+        <a href="/tools">Tools</a>
         <a class="nav-contact" href="/contact">Get in touch ↗</a>
       </nav>
     </div>
@@ -284,6 +352,7 @@
         <p>I completed an MBA at the University of Staffordshire. My 2025 dissertation examined military training, veterans’ career trajectories and social mobility.</p>
 
         <p>I also founded <a href="https://mosaiccic.com/">Mosaic CIC</a>, registered as MOSAIC (NW) CIC. It is a separate community-interest initiative focused on barriers to opportunity in North West England.</p>
+        <p>I’ve written two books. <a href="/ground-truth">Ground Truth</a> (2027) is about making evidence survive contact with a decision in the AI era, and introduces Decision Value Engineering. <a href="/books#dekant">DeKant</a> is about what to hand over to AI and what to keep.</p>
 
         <p class="fine">Published academically as Philip Pegram (<a href="https://orcid.org/0009-0005-1296-2359" rel="me">ORCID</a>). My professional background is also described in <a href="https://www.cdomagazine.tech/leadership-moves/talktalk-appoints-phil-pegram-as-head-of-insights-analytics-and-market-research">CDO Magazine</a> and my <a href="https://www.linkedin.com/in/philpegram" rel="me">LinkedIn profile</a>.</p>
       </div>
@@ -293,7 +362,7 @@
       <div class="wrap section">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Career, recognition & study</p>
+            <p class="eyebrow">Career, recognition, study &amp; books</p>
             <h2>Different contexts.<br>A shared interest in evidence.</h2>
           </div>
         </div>
@@ -334,6 +403,16 @@
             <h3>University of Staffordshire</h3>
             <p>MBA: military training, career transitions and social mobility</p>
           </div>
+        <div>
+          <span>2027 book</span>
+          <h3><a href="/ground-truth">Ground Truth</a></h3>
+          <p>Making Evidence Survive Contact in the AI Era</p>
+        </div>
+        <div>
+          <span>Book</span>
+          <h3><a href="/books#dekant">DeKant</a></h3>
+          <p>Why We Surrender Our Work, and How to Stay Indispensable</p>
+        </div>
         </div>
       </div>
     </section>
@@ -355,24 +434,24 @@
       <div class="footer-stage">
         <div class="footer-portrait">
           <span class="speech-bubble">Any questions?</span>
-          <img src="phil-sticker.webp" alt="" width="710" height="950" loading="lazy">
+          <img src="phil-sticker.webp" alt="" width="697" height="945" loading="lazy">
         </div>
-
         <nav class="footer-menu" aria-label="Footer navigation">
           <a href="/work"><span>01</span>My work</a>
-          <a href="/about"><span>02</span>About</a>
-          <a href="/speaking"><span>03</span>Speaking & media</a>
+          <a href="/about" aria-current="page"><span>02</span>About</a>
+          <a href="/speaking"><span>03</span>Speaking &amp; media</a>
           <a href="/writing"><span>04</span>Research</a>
-          <a href="/playbook"><span>05</span>Data Playbook</a>
-          <a href="/contact"><span>06</span>Get in touch ↗</a>
+          <a href="/books"><span>05</span>Books</a>
+          <a href="/tools"><span>06</span>Free tools</a>
+          <a href="/contact"><span>07</span>Get in touch ↗</a>
         </nav>
       </div>
-
       <div class="footer-bottom">
-        <p>© 2026 Phil Pegram. Views my own, not my employer's.</p>
+        <p>© 2027 Phil Pegram. Views my own, not my employer's.</p>
         <div>
           <a href="https://www.linkedin.com/in/philpegram" rel="me">LinkedIn ↗</a>
-          <a href="/speaking#organisers">Bio & headshot</a>
+          <a href="/playbook">Data Playbook</a>
+          <a href="/speaking#organisers">Bio &amp; headshot</a>
           <a href="/contact">Contact</a>
         </div>
       </div>

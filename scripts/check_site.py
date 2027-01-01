@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
-"""Static checks for the site. Run from the repository root: python3 scripts/check_site.py"""
-import json, re, sys
+"""Static checks for the site. Run from the repository root: python3 scripts/check_site.py
+
+Checks every page for a title, canonical, description and single <h1>; valid JSON-LD; working local
+links, fragments, icons and preview images; and a sitemap and llms.txt that match the files. It also
+confirms that the shared header, footer and entity records are in step with scripts/sync_site.py, and
+that a record with the same @id says the same thing on every page.
+"""
+import json, re, struct, subprocess, sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, unquote
@@ -15,6 +21,7 @@ class Page(HTMLParser):
         super().__init__()
         self.ids, self.links, self.h1 = [], [], 0
         self.title = self.desc = self.canonical = None
+        self.social, self.uses, self.imgs, self.robots = [], [], [], ""
         self.jsonld, self._in_title, self._in_ld, self._buf = [], False, False, ""
 
     def handle_starttag(self, tag, attrs):
@@ -29,6 +36,14 @@ class Page(HTMLParser):
             self.desc = a.get("content")
         if tag == "link" and a.get("rel") == "canonical":
             self.canonical = a.get("href")
+        if tag == "meta" and a.get("name") == "robots":
+            self.robots = a.get("content") or ""
+        if tag == "meta" and (a.get("property") == "og:image" or a.get("name") == "twitter:image"):
+            self.social.append(a.get("content") or "")
+        if tag == "use":
+            self.uses.append(a.get("href") or a.get("xlink:href") or "")
+        if tag == "img":
+            self.imgs.append(a)
         if tag == "script" and a.get("type") == "application/ld+json":
             self._in_ld, self._buf = True, ""
         for key in ("href", "src"):
@@ -62,8 +77,29 @@ def resolve(url):
     return None, p.fragment
 
 
+def png_size(path):
+    """Width and height from a PNG header, or None if the file is not a PNG."""
+    with open(path, "rb") as fh:
+        head = fh.read(24)
+    if head[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    return struct.unpack(">II", head[16:24])
+
+
+def nodes(data):
+    """Every JSON-LD object with an @id and at least one other property."""
+    if isinstance(data, list):
+        for item in data:
+            yield from nodes(item)
+    elif isinstance(data, dict):
+        if "@id" in data and len(data) > 1:
+            yield data
+        for value in data.values():
+            yield from nodes(value)
+
+
 pages = {f.name: f for f in sorted(ROOT.glob("*.html"))}
-parsed = {}
+parsed, records = {}, {}
 for name, f in pages.items():
     pg = Page()
     pg.feed(f.read_text(encoding="utf-8"))
@@ -86,9 +122,26 @@ for name, pg in parsed.items():
         errors.append(f"{name}: duplicate ids {sorted(dupes)}")
     for block in pg.jsonld:
         try:
-            json.loads(block)
+            for node in nodes(json.loads(block)):
+                records.setdefault(node["@id"], []).append((name, node))
         except ValueError as e:
             errors.append(f"{name}: invalid JSON-LD ({e})")
+    if name != "404.html" and not pg.social:
+        warnings.append(f"{name}: no og:image")
+    for image in pg.social:
+        target, _ = resolve(image) if image.startswith(SITE) else (None, "")
+        if target is None:
+            errors.append(f"{name}: preview image {image or '(empty)'} has no matching file")
+        elif png_size(target) not in (None, (1200, 630)):
+            warnings.append(f"{name}: preview image {target.name} is {png_size(target)}, expected 1200x630")
+    for ref in pg.uses:
+        if not ref.startswith("#") or ref[1:] not in pg.ids:
+            errors.append(f"{name}: icon {ref or '(empty)'} is not in the page. Run python3 scripts/sync_site.py")
+    for img in pg.imgs:
+        if "alt" not in img:
+            errors.append(f"{name}: image {img.get('src')} has no alt attribute")
+        if not (img.get("width") and img.get("height")):
+            warnings.append(f"{name}: image {img.get('src')} has no width and height, so the page jumps as it loads")
     for link in pg.links:
         p = urlparse(link)
         if p.scheme in ("http", "https"):
@@ -110,10 +163,49 @@ for name, pg in parsed.items():
 
 sm = ROOT / "sitemap.xml"
 if sm.exists():
+    listed = set()
     for loc in re.findall(r"<loc>([^<]+)</loc>", sm.read_text(encoding="utf-8")):
         target, _ = resolve(loc)
         if target is None:
             errors.append(f"sitemap.xml: {loc} has no matching file")
+        else:
+            listed.add(target.name)
+    for name, pg in parsed.items():
+        if name != "404.html" and "noindex" not in pg.robots and name not in listed:
+            warnings.append(f"sitemap.xml: {name} is not listed")
+
+llms = ROOT / "llms.txt"
+if llms.exists():
+    for url in re.findall(r"\((https://philpegram\.com[^)\s]*)\)", llms.read_text(encoding="utf-8")):
+        target, frag = resolve(url)
+        if target is None:
+            errors.append(f"llms.txt: {url} has no matching file")
+        elif frag and target.name in parsed and frag not in parsed[target.name].ids:
+            errors.append(f"llms.txt: #{frag} not found in {url}")
+
+# The entity mapping: a record with the same @id must not say two different things.
+for rid, found in sorted(records.items()):
+    for key in sorted({k for _, node in found for k in node}):
+        values = {json.dumps(node[key], sort_keys=True): page for page, node in found if key in node}
+        if len(values) > 1:
+            errors.append(f"{rid}: '{key}' differs between pages {sorted(values.values())}")
+
+# The book page and the book record must agree about whether the book is on sale.
+gt_page = ROOT / "ground-truth.html"
+if gt_page.exists() and "Not on sale yet" in gt_page.read_text(encoding="utf-8"):
+    for rid, found in records.items():
+        if "#ground-truth" in rid:
+            for key in ("isbn", "offers", "datePublished", "numberOfPages"):
+                if any(key in node for _, node in found):
+                    errors.append(f"{rid}: has '{key}' while ground-truth.html says 'Not on sale yet'")
+
+sync = ROOT / "scripts" / "sync_site.py"
+if sync.exists():
+    run = subprocess.run([sys.executable, str(sync), "--check"], capture_output=True, text=True)
+    if run.returncode:
+        errors.extend(line[6:] for line in run.stdout.splitlines() if line.startswith("ERROR "))
+        if not any(line.startswith("ERROR ") for line in run.stdout.splitlines()):
+            errors.append("scripts/sync_site.py --check failed: " + (run.stderr.strip() or run.stdout.strip()))
 
 for w in warnings:
     print("WARN ", w)

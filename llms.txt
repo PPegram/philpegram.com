@@ -1,6 +1,6 @@
 # Phil Pegram
 
-> Head of Insights, Analytics and Market Research at TalkTalk, 2026 Insight250 winner and DBA researcher at Teesside University. Writes and speaks on customer insight, evidence-led decisions and how insight teams are organised.
+> Head of Insights, Analytics and Market Research at TalkTalk, 2026 Insight250 winner and DBA researcher at Teesside University. Author of Ground Truth and DeKant. Writes and speaks on customer insight, evidence-led decisions and how insight teams are organised.
 
 Views on this site are Phil's own, not his employer's. The research briefs summarise academic submissions. They are not peer-reviewed journal articles and are not evidence of commercial results at TalkTalk.
 
@@ -9,6 +9,8 @@ Views on this site are Phil's own, not his employer's. The research briefs summa
 - [About](https://philpegram.com/about): biography, career and recognition
 - [My work](https://philpegram.com/work): customer understanding, decision quality and insight operating models
 - [Research and writing](https://philpegram.com/writing): index of research briefs
+- [Books](https://philpegram.com/books): Ground Truth and DeKant
+- [Free tools](https://philpegram.com/tools): the Data Playbook, the KPI tree builder, the reasoning diagnostic and the 2×2 audit on one page
 - [Speaking and media](https://philpegram.com/speaking): talk topics, short bio and headshot
 - [Contact](https://philpegram.com/contact): LinkedIn is the contact route
 
@@ -24,9 +26,11 @@ Views on this site are Phil's own, not his employer's. The research briefs summa
 - [The KPI Tree Workshop](https://philpegram.com/kpi-tree): free, private KPI tree builder that runs in the browser and stores nothing on a server. Guided in three steps: shape the tree from a template or your own outcome (each box gets a name, an owner and the decision it informs), challenge it (15 checks, a what-if that ranks levers by sensitivity, guardrails for metrics that can mislead such as ROAS and retention rate, and a six-question Monday test), then share it as a branded picture, a link, a one-page problem, evidence, implication, decision, action brief, CSV or Markdown. Practical guidance, not peer-reviewed research.
 - [Reasoning, calibration and decision-style diagnostic](https://philpegram.com/decision-profile): free six-minute client-side diagnostic (nine reasoning and data-trap questions with UCL confidence-based marking, plus six commercial dilemmas across one-way and two-way doors) that produces separate accuracy, epistemic calibration and decision-style readouts. Includes Daily Check, Adaptive Mastery and serverless Team Map with zero tracking. Not a validated or normed psychometric instrument.
 
-## Book
+## Books
 
-- [DeKant: Why We Surrender Our Work, and How to Stay Indispensable](https://philpegram.com/#book): book by Phil Pegram. Print edition ISBN-13 979-8146090528, available on [Amazon UK](https://www.amazon.co.uk/dp/B0HT6PH6LN). Kindle edition ASIN B0GX34NR2D, available on [Amazon UK](https://www.amazon.co.uk/dp/B0GX34NR2D).
+- [Ground Truth: Making Evidence Survive Contact in the AI Era](https://philpegram.com/ground-truth): book by Phil Pegram, with the second line An Introduction to Decision Value Engineering. First UK trade edition, 2027, paperback. Written for people who work in data, insight and analytics. 26 chapters in five parts: The Map and the Mud (chapters 1 to 4), Contact Without Rank (5 to 8), The Emergence of Decision Value Engineering (9 to 12), The Trade (13 to 20) and The Compass (21 to 26). The decision sheet, the value ledger and the readiness review in Appendix C, and the governance tables in Appendix A, are licensed under CC BY-SA 4.0. Not on sale yet: the page gives no ISBN, price or retailer link, and none should be inferred.
+- [Decision Value Engineering](https://philpegram.com/ground-truth#dve): the term in the subtitle of Ground Truth. The book's glossary defines it as the author's name for the six tasks done together round one decision. It is a proposal, and nobody has tested it as a whole.
+- [DeKant: Why We Surrender Our Work, and How to Stay Indispensable](https://philpegram.com/books#dekant): book by Phil Pegram. Print edition ISBN-13 979-8146090528, available on [Amazon UK](https://www.amazon.co.uk/dp/B0HT6PH6LN). Kindle edition ASIN B0GX34NR2D, available on [Amazon UK](https://www.amazon.co.uk/dp/B0GX34NR2D).
 
 ## Press and recognition
 

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style data-shared="transitions">@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}}</style>
     <title>The Empirical 2×2 of 2×2 Matrices | Phil Pegram</title>
     <meta name="description" content="An empirical audit of 30 classic 2×2 management and strategy frameworks, plotting methodological rigour against practitioner utility.">
     <link rel="canonical" href="https://philpegram.com/meta-matrix">
@@ -10,7 +11,7 @@
     <meta property="og:title" content="The Empirical 2×2 of 2×2 Matrices | Phil Pegram">
     <meta property="og:description" content="An empirical audit of 30 classic 2×2 management and strategy frameworks, plotting methodological rigour against practitioner utility.">
     <meta property="og:url" content="https://philpegram.com/meta-matrix">
-    <meta property="og:image" content="https://philpegram.com/phil-pegram.jpg">
+    <meta property="og:image" content="https://philpegram.com/og-default.png">
     <meta property="og:site_name" content="Phil Pegram">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#1c2240">
@@ -115,23 +116,14 @@
             font-size: 1rem;
             letter-spacing: -0.02em;
         }
-        .brand-monogram {
+        .brand-mark {
+            display: block;
             width: 40px;
             height: 40px;
-            border-radius: 50%;
-            background: var(--cream);
-            color: var(--navy);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 0.92rem;
-            letter-spacing: -0.04em;
-            transition: background 0.2s, transform 0.2s;
+            transition: transform 0.2s;
         }
-        .brand-pill:hover .brand-monogram {
-            background: var(--pink);
-            transform: scale(1.05);
+        .brand-pill:hover .brand-mark {
+            transform: rotate(-8deg);
         }
         .pill-nav {
             display: flex;
@@ -245,6 +237,31 @@
         }
         @media (max-width: 920px) {
             .pill-nav {
+                border: 0;
+                padding: 0;
+            }
+            .pill-nav a:not(.nav-cta) {
+                display: none;
+            }
+            .nav-cta {
+                white-space: nowrap;
+            }
+        }
+        /* Between the phone layout and a full-width desktop, tighten the menu so it stays on one line. */
+        @media (min-width: 921px) and (max-width: 1099px) {
+            .pill-nav {
+                gap: 14px;
+                padding-left: 16px;
+                font-size: 0.84rem;
+                white-space: nowrap;
+            }
+            .brand-pill span {
+                display: none;
+            }
+        }
+        /* On a phone the mark stands in for the name, as it does on the rest of the site. */
+        @media (max-width: 480px) {
+            .brand-pill span {
                 display: none;
             }
         }
@@ -254,8 +271,8 @@
 
     <header class="site-header">
         <div class="wrap header-inner">
-            <a href="/" class="brand-pill">
-                <span class="brand-monogram">PP</span>
+            <a href="/" class="brand-pill" aria-label="Phil Pegram home">
+                <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="8.6" y="5" width="6" height="30" fill="currentColor"/><circle cx="20" cy="16.4" r="8.4" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="20" cy="16.4" r="2.5" fill="#f49ab8"/></svg>
                 <span>Phil Pegram</span>
             </a>
 
@@ -646,10 +663,12 @@
                 </p>
             </div>
             <div class="border-t border-[#444961] pt-6 mt-10 flex flex-wrap justify-between items-center gap-4 text-xs text-[#bbc0d0]">
-                <span>© 2026 Phil Pegram. All rights reserved.</span>
-                <div class="flex gap-6">
+                <span>© 2027 Phil Pegram. All rights reserved.</span>
+                <div class="flex flex-wrap gap-x-6 gap-y-2">
                     <a href="/" class="hover:text-[#f49ab8]">Home</a>
                     <a href="/writing" class="hover:text-[#f49ab8]">Research &amp; Writing</a>
+                    <a href="/tools" class="hover:text-[#f49ab8]">Free tools</a>
+                    <a href="/books" class="hover:text-[#f49ab8]">Books</a>
                     <a href="#meta-matrix" class="hover:text-[#f49ab8]">2×2 Explorer</a>
                     <a href="#dataset" class="hover:text-[#f49ab8]">30-Model Audit</a>
                 </div>

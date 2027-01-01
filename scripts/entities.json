@@ -1,0 +1,290 @@
+{
+  "//": [
+    "One record for each thing the site describes in its structured data (JSON-LD).",
+    "scripts/sync_site.py copies these records into the pages, so a fact is only ever edited here.",
+    "'everywhere': records refreshed on any page that already has them.",
+    "'pages': the pages that include a full record, and which records. Other pages keep a short pointer (name and URL).",
+    "When Ground Truth goes on sale, add 'isbn', 'datePublished' and the retailer 'url' to the paperback under workExample."
+  ],
+  "everywhere": [
+    "https://philpegram.com/#website"
+  ],
+  "pages": {
+    "index.html": [
+      "https://philpegram.com/#phil-pegram",
+      "https://philpegram.com/#website",
+      "https://philpegram.com/#mosaic-cic",
+      "https://philpegram.com/#ground-truth",
+      "https://philpegram.com/#dekant",
+      "https://philpegram.com/#decision-value-engineering"
+    ],
+    "about.html": [
+      "https://philpegram.com/#phil-pegram",
+      "https://philpegram.com/#website",
+      "https://philpegram.com/#mosaic-cic",
+      "https://philpegram.com/#ground-truth",
+      "https://philpegram.com/#dekant",
+      "https://philpegram.com/#decision-value-engineering"
+    ],
+    "books.html": [
+      "https://philpegram.com/#ground-truth",
+      "https://philpegram.com/#dekant",
+      "https://philpegram.com/#decision-value-engineering"
+    ],
+    "ground-truth.html": [
+      "https://philpegram.com/#ground-truth",
+      "https://philpegram.com/#decision-value-engineering"
+    ],
+    "writing.html": [
+      "https://philpegram.com/#ground-truth",
+      "https://philpegram.com/#dekant"
+    ]
+  },
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://philpegram.com/#phil-pegram",
+      "name": "Phil Pegram",
+      "alternateName": [
+        "Philip Pegram",
+        "Philip James Pegram"
+      ],
+      "givenName": "Philip",
+      "familyName": "Pegram",
+      "gender": "Male",
+      "nationality": {
+        "@type": "Country",
+        "name": "United Kingdom",
+        "sameAs": "https://www.wikidata.org/wiki/Q145"
+      },
+      "url": "https://philpegram.com/about",
+      "mainEntityOfPage": {
+        "@id": "https://philpegram.com/about#webpage"
+      },
+      "image": [
+        {
+          "@type": "ImageObject",
+          "@id": "https://philpegram.com/#portrait",
+          "url": "https://philpegram.com/phil-portrait.webp",
+          "contentUrl": "https://philpegram.com/phil-portrait.webp",
+          "width": 1200,
+          "height": 1500,
+          "caption": "Phil Pegram, Head of Insights, Analytics and Market Research at TalkTalk"
+        },
+        "https://philpegram.com/phil-pegram.jpg"
+      ],
+      "jobTitle": "Head of Insights, Analytics and Market Research",
+      "description": "Insights, analytics and market research leader at TalkTalk, 2026 Insight250 winner, founder of MOSAIC (NW) CIC, DBA researcher at Teesside University and author of Ground Truth and DeKant.",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "TalkTalk",
+        "sameAs": "https://www.wikidata.org/wiki/Q3514518"
+      },
+      "affiliation": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Teesside University",
+          "sameAs": "https://www.wikidata.org/wiki/Q3695910"
+        },
+        {
+          "@id": "https://philpegram.com/#mosaic-cic"
+        }
+      ],
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Staffordshire",
+          "sameAs": "https://www.wikidata.org/wiki/Q1534573"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Teesside University",
+          "sameAs": "https://www.wikidata.org/wiki/Q3695910"
+        },
+        {
+          "@type": "Organization",
+          "name": "dentsu",
+          "sameAs": "https://www.wikidata.org/wiki/Q1189945"
+        },
+        {
+          "@type": "Organization",
+          "name": "British Army",
+          "sameAs": "https://www.wikidata.org/wiki/Q222595"
+        }
+      ],
+      "award": [
+        "Insight250 winner, 2026"
+      ],
+      "knowsAbout": [
+        "Market Research",
+        "Customer Insight",
+        "Analytics",
+        "Evidence-Based Decision Making",
+        "Organisational Change",
+        {
+          "@id": "https://philpegram.com/#decision-value-engineering"
+        }
+      ],
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Wikidata",
+          "value": "Q141819706",
+          "url": "https://www.wikidata.org/wiki/Q141819706"
+        },
+        {
+          "@type": "PropertyValue",
+          "propertyID": "ORCID",
+          "value": "0009-0005-1296-2359",
+          "url": "https://orcid.org/0009-0005-1296-2359"
+        }
+      ],
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q141819706",
+        "http://www.wikidata.org/entity/Q141819706",
+        "https://www.linkedin.com/in/philpegram",
+        "https://orcid.org/0009-0005-1296-2359",
+        "https://research.tees.ac.uk/en/persons/philip-pegram/",
+        "https://www.amazon.com/author/philpegram",
+        "https://mosaiccic.com/phil-pegram.html"
+      ],
+      "subjectOf": [
+        {
+          "@type": "NewsArticle",
+          "headline": "TalkTalk Appoints Phil Pegram as Head of Insights, Analytics and Market Research",
+          "url": "https://www.cdomagazine.tech/leadership-moves/talktalk-appoints-phil-pegram-as-head-of-insights-analytics-and-market-research",
+          "datePublished": "2026-06-11",
+          "publisher": {
+            "@type": "Organization",
+            "name": "CDO Magazine",
+            "url": "https://www.cdomagazine.tech/"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Insight250 Winners",
+          "url": "https://insight250.com/winners/"
+        },
+        {
+          "@type": "WebPage",
+          "name": "Qual360 Europe Speaker Panel",
+          "url": "https://eu.qual360.com/speaker-panel/"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://philpegram.com/#website",
+      "url": "https://philpegram.com/",
+      "name": "Phil Pegram",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@id": "https://philpegram.com/#phil-pegram"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://philpegram.com/#mosaic-cic",
+      "name": "MOSAIC (NW) CIC",
+      "legalName": "MOSAIC (NW) CIC",
+      "alternateName": "Mosaic CIC",
+      "url": "https://mosaiccic.com/",
+      "taxID": "16877457",
+      "description": "Community interest company focused on barriers to opportunity in North West England.",
+      "founder": {
+        "@id": "https://philpegram.com/#phil-pegram"
+      },
+      "sameAs": [
+        "https://find-and-update.company-information.service.gov.uk/company/16877457"
+      ]
+    },
+    {
+      "@type": "Book",
+      "@id": "https://philpegram.com/#ground-truth",
+      "name": "Ground Truth",
+      "alternativeHeadline": "Making Evidence Survive Contact in the AI Era",
+      "alternateName": "Ground Truth: Making Evidence Survive Contact in the AI Era",
+      "description": "An introduction to Decision Value Engineering. A book for people who work in data, insight and analytics on making evidence survive contact with a decision now that an AI assistant can produce the analysis. It ends with a compass of four points: mindset, skills, knowledge and foresight.",
+      "author": {
+        "@id": "https://philpegram.com/#phil-pegram"
+      },
+      "image": "https://philpegram.com/Ground-Truth-Front-Cover.webp",
+      "url": "https://philpegram.com/ground-truth",
+      "mainEntityOfPage": {
+        "@id": "https://philpegram.com/ground-truth#webpage"
+      },
+      "inLanguage": "en-GB",
+      "bookEdition": "First UK trade edition",
+      "copyrightYear": 2027,
+      "copyrightHolder": {
+        "@id": "https://philpegram.com/#phil-pegram"
+      },
+      "about": [
+        {
+          "@id": "https://philpegram.com/#decision-value-engineering"
+        },
+        "Evidence-based decision making",
+        "Analytics",
+        "Artificial intelligence"
+      ],
+      "workExample": [
+        {
+          "@type": "Book",
+          "@id": "https://philpegram.com/#ground-truth-paperback",
+          "name": "Ground Truth (paperback)",
+          "bookFormat": "https://schema.org/Paperback",
+          "bookEdition": "First UK trade edition",
+          "inLanguage": "en-GB",
+          "author": {
+            "@id": "https://philpegram.com/#phil-pegram"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Book",
+      "@id": "https://philpegram.com/#dekant",
+      "name": "DeKant",
+      "alternativeHeadline": "Why We Surrender Our Work, and How to Stay Indispensable",
+      "author": {
+        "@id": "https://philpegram.com/#phil-pegram"
+      },
+      "image": "https://philpegram.com/DeKant-Front-Cover.webp",
+      "url": "https://philpegram.com/books#dekant",
+      "inLanguage": "en-GB",
+      "workExample": [
+        {
+          "@type": "Book",
+          "@id": "https://philpegram.com/#dekant-kindle",
+          "name": "DeKant (Kindle edition)",
+          "bookFormat": "https://schema.org/EBook",
+          "author": {
+            "@id": "https://philpegram.com/#phil-pegram"
+          },
+          "url": "https://www.amazon.co.uk/dp/B0GX34NR2D"
+        },
+        {
+          "@type": "Book",
+          "@id": "https://philpegram.com/#dekant-print",
+          "name": "DeKant (print edition)",
+          "isbn": "9798146090528",
+          "author": {
+            "@id": "https://philpegram.com/#phil-pegram"
+          },
+          "url": "https://www.amazon.co.uk/dp/B0HT6PH6LN"
+        }
+      ]
+    },
+    {
+      "@type": "DefinedTerm",
+      "@id": "https://philpegram.com/#decision-value-engineering",
+      "name": "Decision Value Engineering",
+      "alternateName": "DVE",
+      "description": "Phil Pegram's name, in his book Ground Truth, for six tasks done together round one decision. He presents it as a proposal that nobody has tested as a whole.",
+      "url": "https://philpegram.com/ground-truth#dve",
+      "subjectOf": {
+        "@id": "https://philpegram.com/#ground-truth"
+      }
+    }
+  ]
+}
